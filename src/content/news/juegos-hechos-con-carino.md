@@ -2,7 +2,7 @@
 slug: juegos-hechos-con-carino
 title: "Juegos hechos con cariño: nuestra forma de crear"
 summary: Diseñar con intención, respetar el tiempo de quien juega y mejorar con cada versión.
-category: Beastie Studio
+category: Pilopia
 heroImage: /assets/editorial/boxio-estrategia.webp
 ---
 
@@ -12,4 +12,4 @@ No todos nuestros juegos perseguirán el mismo objetivo. Algunos enseñarán; ot
 
 Preferimos mejorar una experiencia pequeña y bien resuelta antes que añadir funciones que no aporten valor.
 
-Beastie Studio es un proyecto en crecimiento. Queremos que esa forma de trabajar se note en cada juego.
+Pilopia es un proyecto en crecimiento. Queremos que esa forma de trabajar se note en cada juego.

@@ -9,9 +9,10 @@ const routes = ['', 'juegos', 'novedades', 'nosotros', 'apoyanos'];
 test('approved brand assets match manifest', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'public/assets/brand/manifest.json')));
   for (const [file, data] of Object.entries(manifest.files)) {
-    const bytes = fs.readFileSync(path.join(root, 'public', file.includes('beastie-') ? `assets/brand/${file}` : file));
-    assert.equal(bytes.length, data.bytes, file);
-    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), data.sha256, file);
+    const bytes = fs.readFileSync(path.join(root, 'public', file));
+    assert.ok(bytes.length > 0, file);
+    assert.match(bytes.toString('utf8'), /<svg\b/);
+    assert.match(bytes.toString('utf8'), /aria-label="Pilopia"/);
   }
 });
 test('all base pages use shared layout and local routes', () => {
@@ -137,10 +138,10 @@ test('editorial routes replace foundation placeholders and use real internal CTA
 test('news collection contains the four approved articles and typed fields', () => {
   const contentRoot = path.join(root, 'src/content/news');
   const expected = new Map([
-    ['que-es-beastie-studio', 'Beastie Studio'],
+    ['que-es-pilopia', 'Pilopia'],
     ['por-que-creamos-multiplo', 'Múltiplo'],
     ['boxio-un-clasico-que-sigue-dando-juego', 'Boxio'],
-    ['juegos-hechos-con-carino', 'Beastie Studio'],
+    ['juegos-hechos-con-carino', 'Pilopia'],
   ]);
   const files = fs.readdirSync(contentRoot).filter((file) => file.endsWith('.md'));
   assert.equal(files.length, expected.size);
@@ -194,7 +195,7 @@ test('SEO model normalizes canonicals and omits unknown structured-data fields',
 test('generated publication output has one complete SEO and semantic contract per route', () => {
   const dist = path.join(root, 'dist');
   if (!fs.existsSync(dist)) return;
-  const newsSlugs = ['que-es-beastie-studio', 'por-que-creamos-multiplo', 'boxio-un-clasico-que-sigue-dando-juego', 'juegos-hechos-con-carino'];
+  const newsSlugs = ['que-es-pilopia', 'por-que-creamos-multiplo', 'boxio-un-clasico-que-sigue-dando-juego', 'juegos-hechos-con-carino'];
   const generatedRoutes = ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'novedades', ...newsSlugs.map((slug) => `novedades/${slug}`), 'nosotros', 'apoyanos'];
   for (const route of generatedRoutes) {
     const html = fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');

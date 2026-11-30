@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Pilopia">
+  <circle cx="18" cy="28" r="13" fill="#D3432B"/>
+  <circle cx="30" cy="20" r="13" fill="#2A5CDE"/>
+  <path fill="#1E1B18" d="M 18 15 A 13 13 0 0 1 30 33 A 13 13 0 0 1 18 15 Z"/>
+  <path fill="#FFF8F4" d="M 23.6 19.6 Q 24 18.8 24.4 19.6 Q 25.4 22.6 28.4 23.6 Q 29.2 24 28.4 24.4 Q 25.4 25.4 24.4 28.4 Q 24 29.2 23.6 28.4 Q 22.6 25.4 19.6 24.4 Q 18.8 24 19.6 23.6 Q 22.6 22.6 23.6 19.6 Z"/>
+</svg>
