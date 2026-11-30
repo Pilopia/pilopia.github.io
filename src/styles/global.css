@@ -106,7 +106,7 @@
 /* V5.4 Parallax Sticky Hero — Escena panorámica que asciende por detrás del titular */
 .hero.hero-parallax { display:block; padding:0!important; overflow:visible!important; background:var(--ivory); }
 .hero-scroll-scene { position:relative; height:195svh; min-height:1200px; background:var(--ivory); }
-.hero-sticky { position:sticky; top:82px; height:calc(100svh - 82px); min-height:600px; overflow:hidden; isolation:isolate; background:var(--ivory); }
+.hero-sticky { position:sticky; top:var(--header-height, 73px); height:calc(100svh - var(--header-height, 73px)); min-height:600px; overflow:hidden; isolation:isolate; background:var(--ivory); }
 .hero-image-layer { position:absolute; inset:-6% 0 -6%; z-index:1; pointer-events:none; }
 .hero-image-layer::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,248,244,.06), rgba(255,248,244,.04) 48%, rgba(30,27,24,.12)); pointer-events:none; }
 .parallax-hero-image { width:100%; height:100%; display:block; object-fit:cover; object-position:center 48%; transform:translate3d(0, 110%, 0); will-change:transform; }
