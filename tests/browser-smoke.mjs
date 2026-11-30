@@ -6,20 +6,20 @@ import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer-core';
 
 // 1. Build Astro static site, then run browser checks in a fresh Node process for each mode.
-const browserChild = process.env.BEASTIE_BROWSER_CHILD === '1';
+const browserChild = process.env.PILOPIA_BROWSER_CHILD === '1';
 if (!browserChild) {
   execFileSync('npm', ['run', 'build'], { stdio: 'inherit' });
   for (const mode of ['desktop', 'mobile']) {
     execFileSync(process.execPath, [process.argv[1]], {
       stdio: 'inherit',
-      env: { ...process.env, BEASTIE_BROWSER_CHILD: '1', BEASTIE_BROWSER_MODE: mode }
+      env: { ...process.env, PILOPIA_BROWSER_CHILD: '1', PILOPIA_BROWSER_MODE: mode }
     });
   }
   process.exit(0);
 }
 
 // 2. Validate expected static files exist
-const newsSlugs = ['que-es-beastie-studio', 'por-que-creamos-multiplo', 'boxio-un-clasico-que-sigue-dando-juego', 'juegos-hechos-con-carino'];
+const newsSlugs = ['que-es-pilopia', 'por-que-creamos-multiplo', 'boxio-un-clasico-que-sigue-dando-juego', 'juegos-hechos-con-carino'];
 const routes = ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'novedades', 'nosotros', 'apoyanos'];
 const allRoutes = [...routes.slice(0, 5), ...newsSlugs.map((slug) => `novedades/${slug}`), ...routes.slice(5)];
 for (const route of allRoutes) {
@@ -61,7 +61,7 @@ const server = http.createServer((req, res) => {
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const PORT = server.address().port;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
-const browserMode = process.env.BEASTIE_BROWSER_MODE || 'desktop';
+const browserMode = process.env.PILOPIA_BROWSER_MODE || 'desktop';
 const evidenceDir = path.join('openspec', 'changes', 'req-28-website-fidelidad-v54-verificable-parall', 'evidence');
 const captureDir = path.join(evidenceDir, 'captures');
 fs.mkdirSync(captureDir, { recursive: true });
@@ -129,7 +129,7 @@ async function runBrowserChecks() {
       }
       console.log('PASS Chromium desktop: news cards, populated categories, filtering, breadcrumbs, detail CTAs, and article metadata.');
       await page.goto(`${BASE_URL}/apoyanos/`, { waitUntil: 'domcontentloaded' });
-      assert.equal(await page.$eval('meta[name="description"]', (meta) => meta.content), 'Formas voluntarias de apoyar a Beastie Studio y compartir sus juegos.');
+      assert.equal(await page.$eval('meta[name="description"]', (meta) => meta.content), 'Formas voluntarias de apoyar a Pilopia y compartir sus juegos.');
       assert.equal(await page.$$eval('.support-card', (cards) => cards.length), 5);
       assert.equal(await page.$$eval('.support-card a', (links) => links.length), 0);
       assert.equal(await page.$eval('.support-illustration', (image) => image.alt.includes('Ilustración conceptual')), true);

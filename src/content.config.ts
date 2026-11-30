@@ -7,7 +7,7 @@ const news = defineCollection({
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
     title: z.string().min(1),
     summary: z.string().min(1),
-    category: z.enum(['Beastie Studio', 'Múltiplo', 'Boxio', 'Diseño']),
+    category: z.enum(['Pilopia', 'Múltiplo', 'Boxio', 'Diseño']),
     heroImage: z.string().startsWith('/').optional(),
     publishedAt: z.coerce.date().optional(),
   }),

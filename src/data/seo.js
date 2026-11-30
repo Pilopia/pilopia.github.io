@@ -1,5 +1,5 @@
 const DEFAULT_SITE_URL = 'https://beastie-studio.silverman.pro';
-const DEFAULT_SOCIAL_IMAGE = '/assets/brand/beastie-logo-approved.png';
+const DEFAULT_SOCIAL_IMAGE = '/assets/brand/pilopia-social.png';
 
 export function normalizeSiteUrl(value = DEFAULT_SITE_URL) {
   const raw = String(value).trim().replace(/\/+$/, '');
@@ -23,8 +23,8 @@ export function cleanObject(value) {
 export function pageSchema({ siteUrl = DEFAULT_SITE_URL, pathname = '/', breadcrumbs = [], entity }) {
   const graph = [];
   if (pathname === '/') {
-    graph.push({ '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'Beastie Studio', url: siteUrl, logo: `${siteUrl}${DEFAULT_SOCIAL_IMAGE}` });
-    graph.push({ '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'Beastie Studio', url: siteUrl, inLanguage: 'es' });
+    graph.push({ '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'Pilopia', url: siteUrl, logo: `${siteUrl}${DEFAULT_SOCIAL_IMAGE}` });
+    graph.push({ '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'Pilopia', url: siteUrl, inLanguage: 'es' });
   }
   if (breadcrumbs.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: crumb.url ? canonicalUrl(crumb.url, siteUrl) : undefined })) });
   if (entity) graph.push(entity);

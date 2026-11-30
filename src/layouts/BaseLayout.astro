@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { canonicalUrl, defaultSocialImage, pageSchema } from '../data/seo.js';
 
-const { title, description = 'Beastie Studio: juegos hechos con cariño.', activePath = Astro.url.pathname, image = defaultSocialImage, imageAlt = 'Logo de Beastie Studio', type = 'website', breadcrumbs = [], entity } = Astro.props;
+const { title, description = 'Pilopia: juegos hechos con cariño.', activePath = Astro.url.pathname, image = defaultSocialImage, imageAlt = 'Logo de Pilopia', type = 'website', breadcrumbs = [], entity } = Astro.props;
 const pathname = Astro.url.pathname;
 const siteUrl = Astro.site?.origin || 'https://beastie-studio.silverman.pro';
 const canonical = canonicalUrl(pathname, siteUrl);
@@ -27,32 +27,33 @@ const isActive = (href) => href === '/' ? activePath === '/' : activePath.starts
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta property="og:locale" content="es_CO" />
-    <meta property="og:site_name" content="Beastie Studio" />
+    <meta property="og:site_name" content="Pilopia" />
     <meta property="og:type" content={type} />
-    <meta property="og:title" content={`${title} · Beastie Studio`} />
+    <meta property="og:title" content={`${title} · Pilopia`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} · Beastie Studio`} />
+    <meta name="twitter:title" content={`${title} · Pilopia`} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-    <title>{title} · Beastie Studio</title>
+    <title>{title} · Pilopia</title>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header" data-sticky-header>
       <div class="shell header-inner">
-        <a class="brand" href="/" aria-label="Beastie Studio, ir al inicio">
-          <img src="/assets/brand/beastie-logo-approved.png" alt="BEASTIE STUDIO" width="2048" height="682" />
+        <a class="brand" href="/" aria-label="Pilopia, ir al inicio">
+          <img src="/assets/brand/pilopia-logo.svg" alt="Pilopia" width="204" height="56" />
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
           <span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">Menú</span>
@@ -67,7 +68,7 @@ const isActive = (href) => href === '/' ? activePath === '/' : activePath.starts
     <main id="contenido"><slot /></main>
     <footer class="site-footer">
       <div class="shell footer-grid">
-        <div><p class="eyebrow">Beastie Studio</p><p class="signature">Juegos hechos con cariño.</p></div>
+        <div><p class="eyebrow">Pilopia</p><p class="signature">Juegos hechos con cariño.</p></div>
         <div><p class="footer-note">Descubrir. Pensar. Compartir.</p><a class="footer-support" href="/apoyanos">Conoce cómo apoyar el proyecto →</a></div>
       </div>
     </footer>

@@ -12,4 +12,4 @@ Cada línea parece sencilla, pero una jugada puede abrir oportunidades, cerrar c
 
 Boxio busca trasladar esa experiencia a una interfaz digital cuidada, preservando el encanto del original e invitando a jugar con otras personas.
 
-Nos gusta que un juego pueda explicarse rápido y, aun así, dejar espacio para mejorar. Boxio representa ese lado de Beastie Studio: pensar y compartir también puede ser divertido.
+Nos gusta que un juego pueda explicarse rápido y, aun así, dejar espacio para mejorar. Boxio representa ese lado de Pilopia: pensar y compartir también puede ser divertido.

@@ -1,0 +1,11 @@
+import sharp from 'sharp';
+import fs from 'node:fs/promises';
+const favicon = await fs.readFile('public/favicon.svg');
+const logo = await fs.readFile('public/assets/brand/pilopia-logo.svg');
+for (const size of [16,32,48,192,512]) await sharp(favicon).resize(size,size).png().toFile(`public/favicon-${size}x${size}.png`);
+await sharp(favicon).resize(180,180).png().toFile('public/apple-touch-icon.png');
+await sharp(logo).resize(1020,280).flatten({background:'#FFF8F4'}).png().toFile('public/assets/brand/pilopia-social.png');
+const png = await fs.readFile('public/favicon-32x32.png');
+const ico = Buffer.alloc(22);
+ico.writeUInt16LE(1,2); ico.writeUInt16LE(1,4); ico[6]=32; ico[7]=32; ico.writeUInt16LE(1,10); ico.writeUInt16LE(32,12); ico.writeUInt32LE(png.length,14); ico.writeUInt32LE(22,18);
+await fs.writeFile('public/favicon.ico',Buffer.concat([ico,png]));
