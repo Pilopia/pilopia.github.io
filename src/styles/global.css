@@ -115,7 +115,8 @@
 .hero-title { max-width:100%; width:100%; margin:18px 0 16px; display:flex; align-items:center; flex-direction:column; gap:0; font-size:clamp(60px, 9.8vw, 160px); line-height:.90; letter-spacing:-.07em; font-family:Outfit, Arial, sans-serif; }
 .hero-line, .hero-title-line { display:block; color:var(--ink); line-height:.94; -webkit-text-stroke:4px var(--ivory); paint-order:stroke fill; text-shadow:0 2px 20px rgba(255,248,244,.35); }
 .hero-line em, .hero-title-accent, .hero-title-accent em { font-style:normal; color:var(--ultramarine); -webkit-text-stroke:4px var(--ivory); }
-.hero-summary, .parallax-hero .lead { color:var(--ink); font-size:clamp(16px, 1.65vw, 22px); font-weight:600; max-width:740px; margin:8px auto 0; line-height:1.45; paint-order:stroke fill; -webkit-text-stroke:2.5px var(--ivory); text-shadow:0 2px 8px var(--ivory); }
+.hero-summary, .parallax-hero .lead, .news-index .journal-hero .lead { color:var(--ink); font-size:clamp(16px, 1.65vw, 22px); font-weight:600; max-width:740px; line-height:1.45; }
+.hero-summary, .parallax-hero .lead { margin:8px auto 0; paint-order:stroke fill; -webkit-text-stroke:2.5px var(--ivory); text-shadow:0 2px 8px var(--ivory); }
 .hero-actions, .parallax-hero-content .button-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; justify-content:center; }
 .hero-actions .button, .hero-actions .btn { box-shadow:0 12px 30px rgba(30,27,24,.18); }
 .hero-scroll-hint { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); z-index:2; font:800 11px 'Plus Jakarta Sans', sans-serif; letter-spacing:.13em; text-transform:uppercase; white-space:nowrap; background:#fff8f4db; padding:9px 16px; border-radius:30px; color:#9f3928; border:1px solid #eadfd9; }
