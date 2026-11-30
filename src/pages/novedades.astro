@@ -10,9 +10,15 @@ const categories = [...new Set(articles.map((article) => article.data.category))
 ---
 
 <BaseLayout title="Novedades" description="Historias, ideas y avances detrás de los juegos de Pilopia.">
-  <section class="page news-index">
+  <section class="news-index">
+    <header class="journal-hero section section-tint">
+      <div class="shell">
+        <p class="eyebrow">Cuaderno de Pilopia</p>
+        <h1>Detrás del <em>juego.</em></h1>
+        <p>Ideas, descubrimientos y pequeñas historias de un estudio que nunca deja de jugar.</p>
+      </div>
+    </header>
     <div class="shell">
-      <header class="journal-hero"><div><p class="eyebrow">Cuaderno de Pilopia</p><h1>Detrás del <em>juego.</em></h1><p>Ideas, descubrimientos y pequeñas historias de un estudio que nunca deja de jugar.</p></div><svg class="journal-art" viewBox="0 0 240 160" aria-hidden="true"><circle cx="130" cy="78" r="62" fill="#2A5CDE"/><rect x="24" y="50" width="88" height="88" rx="18" fill="#D3432B" transform="rotate(-12 68 94)"/><path d="M159 8Q166 39 196 46Q166 53 159 84Q152 53 122 46Q152 39 159 8Z" fill="#E59F24"/><circle cx="204" cy="117" r="14" fill="#1F8A65"/><circle cx="38" cy="24" r="8" fill="#FFF8F4"/></svg></header>
       <div class="category-filter" role="group" aria-label="Filtrar artículos por categoría">
         <span class="filter-label" id="filter-label">Explorar por tema</span>
         <div class="filter-controls" aria-labelledby="filter-label">
