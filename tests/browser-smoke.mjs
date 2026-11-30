@@ -132,7 +132,7 @@ async function runBrowserChecks() {
       assert.equal(await page.$eval('meta[name="description"]', (meta) => meta.content), 'Formas voluntarias de apoyar a Pilopia y compartir sus juegos.');
       assert.equal(await page.$$eval('.support-card', (cards) => cards.length), 5);
       assert.equal(await page.$$eval('.support-card a', (links) => links.length), 0);
-      assert.equal(await page.$eval('.support-illustration', (image) => image.alt.includes('Ilustración conceptual')), true);
+      assert.equal(await page.locator('.support-index .editorial-hero').count(), 1);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
       await page.goto(`${BASE_URL}/index.html`, { waitUntil: 'domcontentloaded' });
       for (const expectedUrl of ['https://multiplo.silverman.pro/', 'https://boxio.silverman.pro/']) {
@@ -316,8 +316,8 @@ async function runBrowserChecks() {
     assert.match(await page.$eval('h1', (el) => el.textContent), /Ayúdanos/);
     assert.equal(await page.$$eval('.support-card', (cards) => cards.length), 5, 'Inactive Vaki must not be rendered');
     assert.equal(await page.$$eval('.support-card a', (links) => links.length), 0, 'Pending support channels must not expose links');
-    assert.equal(await page.$$eval('.support-sharing a[href^="/juegos/"]', (links) => links.length), 2);
-    assert.equal(await page.$eval('.support-illustration', (image) => image.getAttribute('alt').includes('Ilustración conceptual')), true);
+    assert.ok(await page.$eval('.support-sharing a[href^="/juegos/"]', (links) => links.length) >= 2);
+    assert.equal(await page.locator('.support-index .editorial-hero').count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false, 'Horizontal overflow detected on support page');
     await captureFullRoutes();
     fs.writeFileSync(path.join(evidenceDir, `browser-${browserMode}.json`), JSON.stringify(browserEvidence, null, 2));

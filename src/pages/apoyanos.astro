@@ -2,12 +2,42 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportChannel from '../components/SupportChannel.astro';
 import { visibleSupportChannels } from '../data/support.js';
+import { games } from '../data/games.js';
+const channels = visibleSupportChannels();
+const international = channels.filter(channel => channel.destinationType !== 'recipient');
+const local = channels.filter(channel => channel.destinationType === 'recipient');
 ---
 <BaseLayout title="Apóyanos" description="Formas voluntarias de apoyar a Pilopia y compartir sus juegos.">
-  <section class="page support-page"><div class="shell">
-    <div class="support-intro"><div><p class="eyebrow">Comunidad y sostenibilidad independiente</p><h1>Ayúdanos a seguir creando.</h1><p class="lead">Nuestros juegos nacen de la curiosidad y crecen gracias a quienes creen en ellos. Si valoras el proyecto, aquí encontrarás distintas formas de hacerlo. Tu aporte es completamente voluntario.</p><div class="pills"><span class="pill">✓ 100% voluntario</span><span class="pill">✓ Sin suscripciones forzadas</span><span class="pill">✓ Transparencia total</span></div></div><img class="support-illustration" src="/assets/illustrations/illustration-apoyanos.png" alt="Ilustración conceptual sobre apoyar a Pilopia; no es una captura de un juego." width="200" height="200" /></div>
-    <section class="support-options" aria-labelledby="support-options-title"><div class="section-heading"><p class="eyebrow">Opciones de apoyo</p><h2 id="support-options-title">Elige la forma que te resulte más cómoda.</h2><p>Los canales se activarán únicamente cuando exista un enlace, destinatario o recurso aprobado.</p></div><div class="support-grid">{visibleSupportChannels().map((channel) => <SupportChannel channel={channel} />)}</div></section>
-    <section class="support-sharing" aria-labelledby="sharing-title"><p class="eyebrow">Otra forma de ayudar</p><h2 id="sharing-title">También puedes ayudar compartiendo.</h2><p>Recomendar nuestros juegos a alguien interesado también nos ayuda a llegar a nuevas personas.</p><div class="button-row"><a class="button button-secondary" href="/juegos/multiplo">Conocer Múltiplo <span aria-hidden="true">→</span></a><a class="button button-secondary" href="/juegos/boxio">Conocer Boxio <span aria-hidden="true">→</span></a></div></section>
-    <p class="support-thanks">Gracias por acompañar juegos hechos con cariño.</p>
-  </div></section>
+  <div class="support-index">
+    <header class="editorial-hero section section-tint">
+      <div class="shell">
+        <p class="eyebrow">Crezcamos juntos</p>
+        <h1>Más juegos. <em>Más posibilidades.</em></h1>
+        <p class="lead">Tu apoyo nos permite crear nuevas experiencias, mejorar nuestros juegos y mantenerlos accesibles para todos.</p>
+      </div>
+    </header>
+    <section class="section" aria-labelledby="support-purpose-title">
+      <div class="shell support-purpose-grid">
+        <div><p class="eyebrow">Un estudio independiente</p><h2 id="support-purpose-title">Hagamos crecer las buenas ideas.</h2></div>
+        <div class="support-purpose-copy"><p>Los juegos de Pilopia nacen de la curiosidad. Cada aporte nos ayuda a dedicar más tiempo al diseño, el desarrollo y la mejora de las experiencias que compartimos.</p><p>Apoyar es completamente voluntario: puedes disfrutar de nuestros juegos sin realizar ningún aporte.</p></div>
+      </div>
+    </section>
+    <section class="section section-warm support-methods" aria-labelledby="support-options-title">
+      <div class="shell">
+        <div class="section-heading"><p class="eyebrow">Formas de apoyar</p><h2 id="support-options-title">Elige la que prefieras.</h2><p>Estamos preparando distintas opciones. Los canales aparecerán disponibles cuando estén verificados.</p></div>
+        {international.length > 0 && <div class="support-method-group"><h3>Desde cualquier lugar</h3><div class="support-method-grid">{international.map(channel => <SupportChannel channel={channel} />)}</div></div>}
+        {local.length > 0 && <div class="support-method-group"><h3>Desde Colombia</h3><div class="support-method-grid">{local.map(channel => <SupportChannel channel={channel} />)}</div></div>}
+      </div>
+    </section>
+    <section class="section support-sharing" aria-labelledby="sharing-title">
+      <div class="shell support-sharing-grid">
+        <div><p class="eyebrow">También cuenta</p><h2 id="sharing-title">Los buenos juegos se comparten.</h2><p>Recomendar nuestros juegos a tus amigos, familias o docentes también ayuda a que Pilopia llegue a más personas.</p></div>
+        <div class="support-share-actions">
+          <div class="button-row">{games.map(game => <a class="button button-secondary" href={`/juegos/${game.slug}`}>Conocer {game.name ?? game.title} <span aria-hidden="true">→</span></a>)}</div>
+          <a class="button button-primary" href="/juegos">Explorar catálogo →</a>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint support-closing"><div class="shell"><p class="eyebrow">Gracias por jugar</p><h2>Juegos hechos con cariño.</h2></div></section>
+  </div>
 </BaseLayout>
