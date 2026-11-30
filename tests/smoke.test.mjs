@@ -221,3 +221,14 @@ test('generated publication output has one complete SEO and semantic contract pe
   if (fs.existsSync(sitemapPath)) assert.match(robots, /Sitemap: https:\/\/beastie-studio\.silverman\.pro\/sitemap\.xml/);
   else assert.doesNotMatch(robots, /Sitemap:\s*https?:\/\//, 'Unverified publication must not invent a sitemap URL');
 });
+
+
+test('home support uses an open editorial section with direct support link', () => {
+  const home = fs.readFileSync(path.join(root, 'src/pages/index.astro'), 'utf8');
+  const css = fs.readFileSync(path.join(root, 'src/styles/global.css'), 'utf8');
+  assert.match(home, /class="section section-tint home-support"/);
+  assert.match(home, /Más juegos\. Más posibilidades\./);
+  assert.match(home, /href="\/apoyanos"/);
+  assert.doesNotMatch(home, /class="support-sharing"/);
+  assert.match(css, /\.home-support-grid\s*\{/);
+});
