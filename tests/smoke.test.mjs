@@ -257,3 +257,13 @@ test('about and news share the open editorial hero without parallax', () => {
  assert.match(about, /href="\/juegos"/);
  assert.match(about, /href="\/novedades"/);
 });
+
+
+test('catalog uses a static hero and dynamic accessible filters', () => {
+ const catalog = fs.readFileSync(path.join(root, 'src/pages/juegos.astro'), 'utf8');
+ assert.doesNotMatch(catalog, /ParallaxHero|data-parallax/);
+ assert.match(catalog, /catalog-hero-image/);
+ assert.match(catalog, /catalog-grid/);
+ assert.match(catalog, /data-game-filter/);
+ assert.match(catalog, /type="search"/);
+});

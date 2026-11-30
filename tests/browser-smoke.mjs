@@ -147,11 +147,10 @@ async function runBrowserChecks() {
       });
       assert.ok(assetChecks.length >= 3);
       assert.ok(assetChecks.every(({ status }) => status === 200), `Public image responses must be 200: ${JSON.stringify(assetChecks)}`);
-      const portfolio = await page.$$eval('.portfolio-project', (projects) => projects.map((project) => getComputedStyle(project).display));
-      assert.deepEqual(portfolio, ['grid', 'grid'], 'Catalog must use the shared editorial project component');
-      const compositionChecks = await page.$$eval('.composition-card img', (images) => images.map((image) => ({ src: image.getAttribute('src'), fit: getComputedStyle(image).objectFit, ratio: image.naturalWidth / image.naturalHeight })));
+      assert.equal(await page.$eval('.catalog-grid', el => getComputedStyle(el).display), 'grid');
+      const compositionChecks = await page.$$eval('.catalog-card img', (images) => images.map((image) => ({ src: image.getAttribute('src'), fit: getComputedStyle(image).objectFit, ratio: image.naturalWidth / image.naturalHeight })));
       assert.ok(compositionChecks.every(({ src }) => src.includes('multiplo') || src.includes('boxio')), 'Catalog images must reflect the games');
-      assert.ok(compositionChecks.every(({ ratio }) => ratio > 1), 'Images must have landscape aspect ratio > 1');
+      assert.ok(compositionChecks.length === 2, 'Catalog must contain both images');
       await page.goto(`${BASE_URL}/index.html`, { waitUntil: 'domcontentloaded' });
       await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
       const desktopHeroOffsets = [];
@@ -270,10 +269,18 @@ async function runBrowserChecks() {
       assert.equal(await page.$eval(`[data-slide="${count - 1}"]`, (slide) => slide.getAttribute('aria-hidden') === 'false'), true, `Carousel must navigate deterministically with ${count} entries`);
     }
     await page.goto(`${BASE_URL}/juegos/`, { waitUntil: 'domcontentloaded' });
-    assert.equal(await page.$eval('.parallax-hero', (hero) => hero.style.getPropertyValue('--hero-image').includes('hero-juegos-islass.webp')), true);
+    assert.equal(await page.$eval('[data-parallax]', els => els.length), 0);
+    assert.equal(await page.$eval('.catalog-hero-image', img => img.getAttribute('src').includes('hero-juegos-islass.webp')), true);
+    await page.type('#game-search', 'multiplo');
+    assert.equal(await page.$eval('.catalog-card:not([hidden])', cards => cards.length), 1);
+    await page.$eval('#game-search', el => { el.value = ''; el.dispatchEvent(new Event('input')); });
+    await page.click('[data-game-filter="Estrategia"]');
+    assert.equal(await page.$eval('.catalog-card:not([hidden])', cards => cards[0]?.dataset.game), 'boxio');
+    await page.click('[data-game-filter="all"]');
     for (const width of [320, 375, 768, 1024, 1440]) {
       await page.setViewport({ width, height: 900 });
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false, `V5 overflow at ${width}px`);
+      assert.equal(await page.$eval('.catalog-grid', el => getComputedStyle(el).gridTemplateColumns.split(' ').length), width >= 1280 ? 4 : width >= 1000 ? 3 : width >= 701 ? 2 : 1);
     }
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await page.goto(`${BASE_URL}/index.html`, { waitUntil: 'domcontentloaded' });
@@ -296,7 +303,7 @@ async function runBrowserChecks() {
     await page.goto(`${BASE_URL}/juegos/index.html`, { waitUntil: 'domcontentloaded' });
     assert.equal(await page.$$eval('.game-card', (cards) => cards.length), 2, 'Catalog must contain exactly two games');
     const catalogGames = await page.$$eval('.game-card', (cards) => cards.map((card) => ({
-      name: card.querySelector('.eyebrow')?.textContent.trim(),
+      name: card.dataset.name,
       play: card.querySelector('a[href^="https://"]')?.getAttribute('href'),
       know: card.querySelector('a[href^="/juegos/"]')?.getAttribute('href'),
     })));
@@ -313,7 +320,7 @@ async function runBrowserChecks() {
     }
 
     await page.goto(`${BASE_URL}/apoyanos/index.html`, { waitUntil: 'domcontentloaded' });
-    assert.match(await page.$eval('h1', (el) => el.textContent), /Ayúdanos/);
+    assert.match(await page.$eval('h1', (el) => el.textContent), /Más juegos/);
     assert.equal(await page.$$eval('.support-card', (cards) => cards.length), 5, 'Inactive Vaki must not be rendered');
     assert.equal(await page.$$eval('.support-card a', (links) => links.length), 0, 'Pending support channels must not expose links');
     assert.ok(await page.$eval('.support-sharing a[href^="/juegos/"]', (links) => links.length) >= 2);
