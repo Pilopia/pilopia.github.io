@@ -1,9 +1,9 @@
 ---
-const { article, featured = false } = Astro.props;
+const { article, featured = false, editorial = false } = Astro.props;
 const { data } = article;
 ---
 
-<article class:list={['news-card', { featured }]} data-category={data.category}>
+<article class:list={['news-card', { featured, 'editorial-card': editorial }]} data-category={data.category}>
   {data.heroImage ? (
     <div class="news-card-visual">
       <img src={data.heroImage} alt={data.title} width="600" height="340" loading="lazy" decoding="async" />
@@ -12,9 +12,9 @@ const { data } = article;
     <div class="news-card-art" aria-hidden="true"><span>{data.category === 'Múltiplo' ? '×' : data.category === 'Boxio' ? '□' : '♥'}</span></div>
   )}
   <div class="news-card-body">
-    <p class="eyebrow">{data.category}</p>
+    <p class="eyebrow">{data.category}{editorial && data.publishedAt && <> · <time datetime={data.publishedAt.toISOString()}>{data.publishedAt.toLocaleDateString('es-CO')}</time></>}</p>
     <h2><a href={`/novedades/${data.slug}`}>{data.title}</a></h2>
     <p>{data.summary}</p>
-    <a class="button button-secondary" href={`/novedades/${data.slug}`}>Leer artículo <span aria-hidden="true">→</span></a>
+    {editorial ? <span class="journal-read" aria-hidden="true">Leer historia →</span> : <a class="button button-secondary" href={`/novedades/${data.slug}`}>Leer artículo <span aria-hidden="true">→</span></a>}
   </div>
 </article>

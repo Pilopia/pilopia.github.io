@@ -3,8 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import NewsCard from '../components/NewsCard.astro';
 
-const articles = (await getCollection('news')).sort((a, b) => a.data.title.localeCompare(b.data.title, 'es'));
-const featured = articles.find((article) => article.data.slug === 'que-es-pilopia') ?? articles[0];
+const articles = (await getCollection('news')).sort((a, b) => (b.data.publishedAt?.getTime() ?? 0) - (a.data.publishedAt?.getTime() ?? 0) || a.data.title.localeCompare(b.data.title, 'es'));
+const featured = articles.find((article) => article.data.publishedAt) ?? articles.find((article) => article.data.slug === 'que-es-pilopia') ?? articles[0];
 const cards = articles.filter((article) => article.id !== featured?.id);
 const categories = [...new Set(articles.map((article) => article.data.category))];
 ---
@@ -12,7 +12,7 @@ const categories = [...new Set(articles.map((article) => article.data.category))
 <BaseLayout title="Novedades" description="Historias, ideas y avances detrás de los juegos de Pilopia.">
   <section class="page news-index">
     <div class="shell">
-      <header class="section-heading"><p class="eyebrow">Novedades</p><h1>Historias, ideas y avances.</h1><p>Un espacio para descubrir cómo pensamos y hacemos nuestros juegos.</p></header>
+      <header class="journal-hero"><div><p class="eyebrow">Cuaderno de Pilopia</p><h1>Detrás del <em>juego.</em></h1><p>Ideas, descubrimientos y pequeñas historias de un estudio que nunca deja de jugar.</p></div><svg class="journal-art" viewBox="0 0 240 160" aria-hidden="true"><circle cx="130" cy="78" r="62" fill="#2A5CDE"/><rect x="24" y="50" width="88" height="88" rx="18" fill="#D3432B" transform="rotate(-12 68 94)"/><path d="M159 8Q166 39 196 46Q166 53 159 84Q152 53 122 46Q152 39 159 8Z" fill="#E59F24"/><circle cx="204" cy="117" r="14" fill="#1F8A65"/><circle cx="38" cy="24" r="8" fill="#FFF8F4"/></svg></header>
       <div class="category-filter" role="group" aria-label="Filtrar artículos por categoría">
         <span class="filter-label" id="filter-label">Explorar por tema</span>
         <div class="filter-controls" aria-labelledby="filter-label">
@@ -21,8 +21,8 @@ const categories = [...new Set(articles.map((article) => article.data.category))
         </div>
         <p class="filter-status" role="status" aria-live="polite">Mostrando todos los artículos.</p>
       </div>
-      {featured && <section class="featured-news" aria-labelledby="featured-title"><p class="eyebrow">Artículo destacado</p><div id="featured-title"><NewsCard article={featured} featured /></div></section>}
-      <section class="news-list" aria-labelledby="all-news-title"><div class="section-heading"><p class="eyebrow">Archivo</p><h2 id="all-news-title">Todas las historias</h2></div><div class="card-grid" id="news-grid">{cards.map((article) => <NewsCard article={article} />)}</div></section>
+      {featured && <section class="featured-news" aria-labelledby="featured-title"><p class="eyebrow">Artículo destacado</p><div id="featured-title"><NewsCard article={featured} featured editorial /></div></section>}
+      <section class="news-list" aria-labelledby="all-news-title"><div class="section-heading"><p class="eyebrow">Archivo</p><h2 id="all-news-title">Todas las historias</h2></div><div class="card-grid" id="news-grid">{cards.map((article) => <NewsCard article={article} editorial />)}</div></section>
     </div>
   </section>
   <script>
@@ -44,7 +44,7 @@ const categories = [...new Set(articles.map((article) => article.data.category))
         button.setAttribute('aria-pressed', String(selected));
       });
       const label = filter === 'all' ? 'todos los artículos' : `los artículos de ${filter}`;
-      if (newsFilterStatus) newsFilterStatus.textContent = `Mostrando ${visible + (featuredSection && !featuredSection.hidden ? 1 : 0)} ${label}.`;
+      if (newsFilterStatus) newsFilterStatus.textContent = `Mostrando ${visible} ${label}.`;
     }
     newsFilterButtons.forEach((button) => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
   </script>

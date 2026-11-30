@@ -232,3 +232,13 @@ test('home support uses an open editorial section with direct support link', () 
   assert.doesNotMatch(home, /class="support-sharing"/);
   assert.match(css, /\.home-support-grid\s*\{/);
 });
+
+
+test('journal design is opt-in and filters count featured article once', () => {
+ const index = fs.readFileSync(path.join(root, 'src/pages/novedades.astro'), 'utf8');
+ const card = fs.readFileSync(path.join(root, 'src/components/NewsCard.astro'), 'utf8');
+ assert.match(index, /journal-hero/);
+ assert.match(index, /publishedAt\?\.getTime/);
+ assert.match(index, /\$\{visible\} \$\{label\}/);
+ assert.match(card, /editorial = false/);
+});
