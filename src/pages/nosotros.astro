@@ -1,4 +1,51 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+const principles = [
+  { title: 'Respeto por quien juega', description: 'Sin trampas de retención psicológica, ni publicidad oculta.', color: 'terracotta' },
+  { title: 'Simplicidad profunda', description: 'Mecánicas claras que dejan espacio para descubrir estrategias.', color: 'ultramarine' },
+  { title: 'Abierto y accesible', description: 'Diseñamos con contrastes verificados, controles táctiles y lectura generosa.', color: 'green' },
+];
 ---
-<BaseLayout title="Nosotros" description="Conoce el propósito y el manifiesto de Pilopia."><section class="page section-warm"><div class="shell"><p class="eyebrow">Manifiesto Pilopia</p><h1>Creemos en la curiosidad como motor y en el juego como un lenguaje universal.</h1><p class="lead">Pilopia es un proyecto independiente. Creamos experiencias para descubrir, pensar y compartir.</p><div class="section-heading"><h2>Un estudio pequeño con ideas claras.</h2><p>Creemos que los juegos pueden despertar curiosidad, conectar personas y hacer que pensar sea parte de la diversión. Algunos se enfocan en aprender; otros, en estrategia o en disfrutar una partida con alguien más. Queremos hacer experiencias accesibles, cuidadas y fáciles de descubrir.</p><p class="signature">Juegos hechos con cariño.</p></div><div class="principles"><article class="principle-card"><h3>Respeto por quien juega</h3><p>Sin trampas de retención psicológica, ni publicidad oculta.</p></article><article class="principle-card"><h3>Simplicidad profunda</h3><p>Mecánicas claras que dejan espacio para descubrir estrategias.</p></article><article class="principle-card"><h3>Abierto y accesible</h3><p>Diseñamos con contrastes verificados, controles táctiles y lectura generosa.</p></article></div></div></section></BaseLayout>
+<BaseLayout title="Nosotros" description="Conoce el propósito y el manifiesto de Pilopia.">
+  <div class="about-index">
+    <header class="editorial-hero section section-warm">
+      <div class="shell">
+        <p class="eyebrow">Manifiesto Pilopia</p>
+        <h1>Juegos hechos <em>con cariño.</em></h1>
+        <p class="lead">Pilopia es un proyecto independiente. Creamos experiencias para descubrir, pensar y compartir.</p>
+      </div>
+    </header>
+    <section class="section about-story" aria-labelledby="about-story-title">
+      <div class="shell about-story-grid">
+        <div>
+          <p class="eyebrow">Nuestro propósito</p>
+          <h2 id="about-story-title">Un estudio pequeño con ideas claras.</h2>
+        </div>
+        <div class="about-story-copy">
+          <p class="about-statement">Creemos en la curiosidad como motor y en el juego como un lenguaje universal.</p>
+          <p>Creemos que los juegos pueden despertar curiosidad, conectar personas y hacer que pensar sea parte de la diversión. Algunos se enfocan en aprender; otros, en estrategia o en disfrutar una partida con alguien más. Queremos hacer experiencias accesibles, cuidadas y fáciles de descubrir.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section-tint about-values" aria-labelledby="about-values-title">
+      <div class="shell">
+        <div class="section-heading"><p class="eyebrow">Nuestros principios</p><h2 id="about-values-title">Así entendemos el juego.</h2></div>
+        <div class="about-values-grid">
+          {principles.map((principle, index) => (
+            <article class={`about-value value-${principle.color}`}>
+              <span class="about-value-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="section about-explore" aria-labelledby="about-explore-title">
+      <div class="shell about-explore-grid">
+        <div><p class="eyebrow">De las ideas a la acción</p><h2 id="about-explore-title">Descubrir. Pensar. Compartir.</h2></div>
+        <div class="button-row"><a class="button button-primary" href="/juegos">Explorar juegos →</a><a class="button button-secondary" href="/novedades">Conoce nuestras historias →</a></div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

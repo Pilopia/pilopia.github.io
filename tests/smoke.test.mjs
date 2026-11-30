@@ -242,3 +242,16 @@ test('journal design is opt-in and filters count featured article once', () => {
  assert.match(index, /\$\{visible\} \$\{label\}/);
  assert.match(card, /editorial = false/);
 });
+
+
+test('about and news share the open editorial hero without parallax', () => {
+ const about = fs.readFileSync(path.join(root, 'src/pages/nosotros.astro'), 'utf8');
+ const news = fs.readFileSync(path.join(root, 'src/pages/novedades.astro'), 'utf8');
+ const css = fs.readFileSync(path.join(root, 'src/styles/global.css'), 'utf8');
+ assert.match(about, /class="editorial-hero section section-warm"/);
+ assert.match(news, /journal-hero editorial-hero section section-tint/);
+ assert.match(css, /\.editorial-hero \.lead[^}]*font-weight:600/);
+ assert.doesNotMatch(about, /ParallaxHero|principle-card/);
+ assert.match(about, /href="\/juegos"/);
+ assert.match(about, /href="\/novedades"/);
+});
