@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = 'https://beastie-studio.silverman.pro';
+const DEFAULT_SITE_URL = 'https://pilopia.com';
 const DEFAULT_SOCIAL_IMAGE = '/assets/brand/pilopia-social.png';
 
 export function normalizeSiteUrl(value = DEFAULT_SITE_URL) {
