@@ -13,13 +13,13 @@ const brands = {
 const brand = brands[channel.name];
 ---
 <article class="support-card" data-status={channel.status}>
-  <div class="support-card-content">
-    <h4 class:list={['support-brand', { 'support-brand-wordmark': brand?.wordmark }]}>
-      {brand && <img src={`/assets/support/${brand.file}.svg`} alt={brand.wordmark ? channel.name : ''} decoding="async" />}
-      {!brand?.wordmark && <span>{channel.name}</span>}
-    </h4>
-    <p class="support-card-type">{channel.detail}</p>
-    {brand && <p class="support-card-description">{brand.description}</p>}
+  <div class:list={['support-card-content', { 'support-card-with-brand': brand, 'support-card-wordmark': brand?.wordmark }]}>
+    {brand && <div class="support-brand-mark"><img src={`/assets/support/${brand.file}.svg`} alt={brand.wordmark ? channel.name : ''} decoding="async" /></div>}
+    <div class="support-card-copy">
+      {!brand?.wordmark && <h4 class="support-brand">{channel.name}</h4>}
+      <p class="support-card-type">{channel.detail}</p>
+      {brand && <p class="support-card-description">{brand.description}</p>}
+    </div>
   </div>
   {actionable ? (channel.destinationType === 'url' ? <a class="button button-secondary" href={channel.approvedValue} rel="noopener noreferrer">Visitar {channel.name}</a> : <p class="support-recipient">{channel.approvedValue}</p>) : <p class="support-pending" role="status">Próximamente</p>}
 </article>

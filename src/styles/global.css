@@ -325,9 +325,14 @@ html.js [data-reveal].is-revealed { opacity:1; transform:none; }
 /* Monochrome support brand marks, independent of external resources. */
 .support-index .support-method-grid { grid-template-columns:minmax(0,1fr); align-items:stretch; }
 .support-index .support-card { display:flex; flex-direction:column; justify-content:space-between; }
-.support-index .support-card .support-brand { display:flex; align-items:center; gap:.65rem; min-height:48px; margin:0 0 .8rem; font-size:1.45rem; color:var(--ink); }
-.support-brand img { display:block; height:32px; width:32px; object-fit:contain; object-position:left center; }
-.support-brand-wordmark img { width:auto; max-width:100%; height:32px; }
+.support-index .support-card-content.support-card-with-brand { display:grid; grid-template-columns:48px minmax(0,1fr); align-items:center; gap:.85rem; }
+.support-index .support-card-content.support-card-wordmark { grid-template-columns:minmax(0,88px) minmax(0,1fr); }
+.support-brand-mark { display:flex; align-items:center; justify-content:center; min-width:0; }
+.support-brand-mark img { display:block; width:40px; height:40px; object-fit:contain; }
+.support-card-wordmark .support-brand-mark img { width:100%; height:40px; }
+.support-card-copy { min-width:0; }
+.support-index .support-card .support-brand { margin:0 0 .25rem; font-size:1.35rem; color:var(--ink); }
+.support-index .support-card-content .support-card-type { line-height:1.4; }
 .support-card-description { margin:.35rem 0 0; font-size:.9rem; }
 .support-card-content .support-card-type { margin:0; }
 .support-index .support-pending { margin-top:auto; }
