@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportChannel from '../components/SupportChannel.astro';
 import { visibleSupportChannels } from '../data/support.js';
-import { games } from '../data/games.js';
 const channels = visibleSupportChannels();
 const international = channels.filter(channel => channel.destinationType !== 'recipient');
 const local = channels.filter(channel => channel.destinationType === 'recipient');
@@ -34,7 +33,6 @@ const local = channels.filter(channel => channel.destinationType === 'recipient'
       <div class="shell support-sharing-grid">
         <div><p class="eyebrow">También cuenta</p><h2 id="sharing-title">Los buenos juegos se comparten.</h2><p>Recomendar nuestros juegos a tus amigos, familias o docentes también ayuda a que Pilopia llegue a más personas.</p></div>
         <div class="support-share-actions">
-          <div class="button-row">{games.map(game => <a class="button button-secondary" href={`/juegos/${game.slug}`}>Conocer {game.name ?? game.title} <span aria-hidden="true">→</span></a>)}</div>
           <a class="button button-primary" href="/juegos">Explorar catálogo →</a>
         </div>
       </div>
