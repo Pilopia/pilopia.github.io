@@ -209,7 +209,7 @@ html.js [data-reveal].is-revealed { opacity:1; transform:none; }
 
 /* Journal styles scoped to Novedades and article details only. */
 .news-index { padding-bottom:clamp(2rem,5vw,4rem); }
-.journal-article { padding-top:clamp(1.5rem,4vw,3rem); padding-bottom:clamp(2rem,5vw,4rem); }
+.journal-article { padding-top:0; padding-bottom:clamp(2rem,5vw,4rem); }
 .editorial-hero { color:var(--ink); }
 .editorial-hero .eyebrow { color:var(--terracotta); }
 .editorial-hero h1 { font-size:clamp(2.5rem,5.5vw,4.5rem); line-height:1.05; margin:.5rem 0 1rem; }
@@ -355,8 +355,7 @@ html.js [data-reveal].is-revealed { opacity:1; transform:none; }
 .journal-article .article-panorama .catalog-hero-copy { max-width:1040px; padding-block:1.5rem; }
 .journal-article .article-panorama h1.hero-line { font-size:clamp(1.9rem,4.2vw,3.8rem); line-height:1.08; letter-spacing:-.035em; max-width:100%; text-wrap:balance; overflow-wrap:anywhere; }
 .journal-article .article-panorama .hero-summary { text-wrap:pretty; }
-.journal-article .article-panorama::after { background:radial-gradient(ellipse at center,rgba(255,248,244,.89) 0%,rgba(255,248,244,.66) 48%,rgba(255,248,244,.24) 100%); }
 .journal-article .article-panorama-no-image { background:var(--sand); }
 .journal-article .article-reading { padding-block:clamp(1.5rem,3vw,2.75rem); }
 .journal-article .article-date { max-width:700px; margin:0 auto 1.25rem; color:#605650; font-size:.9rem; }
-@media(max-width:700px) { .journal-article .article-panorama .catalog-hero-copy { padding-block:1.5rem; } .journal-article .article-panorama::after { background:rgba(255,248,244,.75); } }
+
