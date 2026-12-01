@@ -373,3 +373,30 @@ html.js [data-reveal].is-revealed { opacity:1; transform:none; }
 .game-detail-editorial .gallery-item[aria-current="true"] { border-color:var(--ultramarine); }
 .game-detail-editorial .gallery-item:focus-visible { outline:2px solid var(--ultramarine); outline-offset:2px; }
 @media(max-width:700px) { .game-detail-editorial .game-detail-copy { order:-1; } .game-detail-editorial .gallery-item { height:85px; } }
+
+/* Game-specific screenshot collages: composition, not overlays, creates legibility. */
+.catalog-hero.game-collage-hero {
+  background:var(--sand); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);
+  align-items:center; gap:clamp(.5rem,2vw,2rem); padding-inline:clamp(.5rem,2vw,2rem);
+}
+.catalog-hero.game-collage-hero::after { content:none; }
+.game-collage-copy { position:relative; min-width:0; padding-block:1.5rem; }
+.game-collage-copy .hero-line { font-size:clamp(2.4rem,5vw,5rem); line-height:1.04; text-wrap:balance; }
+.game-collage-copy .hero-summary { text-wrap:balance; }
+.game-collage-side { min-width:0; display:flex; align-items:center; justify-content:center; isolation:isolate; }
+.game-collage-side img {
+  display:block; flex:0 0 auto; width:63%; max-width:260px; height:auto; max-height:clamp(190px,32svh,320px);
+  object-fit:contain; border-radius:.65rem; box-shadow:0 8px 22px rgba(30,27,24,.19);
+  transform:rotate(-8deg); background:transparent;
+}
+.game-collage-side img + img { margin-left:-25%; transform:translateY(24px) rotate(8deg); }
+.game-collage-right img { transform:translateY(18px) rotate(-8deg); }
+.game-collage-right img + img { transform:rotate(8deg); }
+@media(max-width:700px) {
+  .catalog-hero.game-collage-hero { grid-template-columns:1fr 1fr; gap:.5rem; padding:1.2rem 1rem; }
+  .game-collage-copy { grid-column:1/-1; grid-row:1; padding-block:.5rem; }
+  .game-collage-side { grid-row:2; }
+  .game-collage-side img { width:auto; max-width:80%; max-height:125px; border-radius:.4rem; }
+  .game-collage-side img + img { display:none; }
+  .game-collage-right img { transform:rotate(8deg); }
+}

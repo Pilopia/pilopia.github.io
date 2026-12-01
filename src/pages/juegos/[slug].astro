@@ -4,9 +4,17 @@ import GameDetail from '../../components/GameDetail.astro';
 import { games } from '../../data/games.js';
 export function getStaticPaths() { return games.map((game) => ({ params: { slug: game.slug }, props: { game } })); }
 const { game } = Astro.props;
+const collage = [{ src: game.primaryScreenshot, width: game.primaryScreenshotWidth, height: game.primaryScreenshotHeight }, ...(game.gallery ?? [])].slice(0, 4);
+const left = collage.filter((_, index) => index % 2 === 0);
+const right = collage.filter((_, index) => index % 2 === 1);
 ---
-<BaseLayout title={game.name} description={`${game.title} ${game.summary}`} activePath="/juegos" image={game.homeImage ?? game.primaryScreenshot} imageAlt={game.homeImageAlt ?? game.primaryScreenshotAlt} breadcrumbs={[{ name: 'Inicio', url: '/' }, { name: 'Juegos', url: '/juegos' }, { name: game.name }]} entity={{ '@type': 'VideoGame', name: game.name, description: game.summary, url: Astro.site ? new URL(`/juegos/${game.slug}`, Astro.site).href : undefined, image: Astro.site ? new URL(game.homeImage ?? game.primaryScreenshot, Astro.site).href : undefined, inLanguage: 'es' }}><header class="catalog-hero game-panorama">
-  <img class="catalog-hero-image" src={game.homeImage ?? game.composition} alt="" width="1600" height="900" fetchpriority="high" decoding="async" />
-  <div class="shell catalog-hero-copy"><h1 class="hero-line">{game.name}</h1><p class="lead hero-summary">{game.title}</p></div>
+<BaseLayout title={game.name} description={`${game.title} ${game.summary}`} activePath="/juegos" image={game.homeImage ?? game.primaryScreenshot} imageAlt={game.homeImageAlt ?? game.primaryScreenshotAlt} breadcrumbs={[{ name: 'Inicio', url: '/' }, { name: 'Juegos', url: '/juegos' }, { name: game.name }]} entity={{ '@type': 'VideoGame', name: game.name, description: game.summary, url: Astro.site ? new URL(`/juegos/${game.slug}`, Astro.site).href : undefined, image: Astro.site ? new URL(game.homeImage ?? game.primaryScreenshot, Astro.site).href : undefined, inLanguage: 'es' }}><header class="catalog-hero game-panorama game-collage-hero">
+  <div class="game-collage-side game-collage-left" aria-hidden="true">
+    {left.map(image => <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" />)}
+  </div>
+  <div class="catalog-hero-copy game-collage-copy"><h1 class="hero-line">{game.name}</h1><p class="lead hero-summary">{game.title}</p></div>
+  <div class="game-collage-side game-collage-right" aria-hidden="true">
+    {right.map(image => <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" />)}
+  </div>
 </header>
 <section class="section game-detail-section"><div class="shell"><nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/juegos">Juegos</a><span aria-hidden="true">/</span><span aria-current="page">{game.name}</span></nav><GameDetail game={game} /></div></section></BaseLayout>
