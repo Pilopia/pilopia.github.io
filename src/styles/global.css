@@ -451,3 +451,7 @@ html.js [data-reveal].is-revealed { opacity:1; transform:none; }
 .support-qr-dialog img { display:block; width:min(100%,340px); height:auto; margin:1rem auto; background:white; }
 .support-qr-close { display:flex; justify-content:flex-end; }
 .support-qr-close button { background:transparent; border:1px solid var(--line); border-radius:50%; width:44px; height:44px; font-size:1.6rem; cursor:pointer; color:var(--ink); }
+
+/* Keep the secondary CTA legible over the illustrated home hero. */
+.hero-actions .hero-secondary-action { background:var(--ivory); color:var(--ink); border:1px solid var(--ink); }
+.hero-actions .hero-secondary-action:hover { background:var(--sand); color:var(--ink); }
