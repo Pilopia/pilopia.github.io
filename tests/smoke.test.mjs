@@ -64,23 +64,26 @@ test('publication configuration never creates a fictional sitemap domain', () =>
 });
 test('catalog data maps each game to one canonical public URL', async () => {
   const { games } = await import('../src/data/games.js');
-  assert.equal(games.length, 2);
+  assert.equal(games.length, 3);
   assert.deepEqual(Object.fromEntries(games.map(({ slug, publicUrl }) => [slug, publicUrl])), {
     multiplo: 'https://multiplo.silverman.pro/',
     boxio: 'https://boxio.silverman.pro/',
+    'picas-fijas': 'https://picas.silverman.pro/',
   });
   assert.equal(new Set(games.map((game) => game.publicUrl)).size, games.length);
   assert.ok(games.every((game) => new URL(game.publicUrl).protocol === 'https:'));
   assert.deepEqual(games.map(({ slug, primaryScreenshot }) => [slug, primaryScreenshot]), [
     ['multiplo', '/assets/v5/screenshots/multiplo/multiplo-pregunta-1.webp'],
     ['boxio', '/assets/v5/screenshots/boxio/boxio-partida-local.webp'],
+    ['picas-fijas', '/assets/v5/wireframes/picafixa/partida.png'],
   ]);
   assert.ok(games.every((game) => game.gallery?.length));
   assert.deepEqual(games.map(({ slug, composition, compositionOrientation }) => [slug, composition, compositionOrientation]), [
     ['multiplo', '/assets/v5/compositions/multiplo-composicion.webp', 'portrait'],
     ['boxio', '/assets/v5/compositions/boxio-composicion.webp', 'landscape'],
+    ['picas-fijas', '/assets/games/picafixa-juegos.jpg', 'landscape'],
   ]);
-  assert.ok(games.every((game) => game.compositionWidth === 1600 && game.compositionHeight === 900));
+  assert.ok(games.every((game) => Math.abs(game.compositionWidth / game.compositionHeight - 16/9) < .03));
 });
 test('game surfaces derive external Jugar and internal Conocer links from the registry', () => {
   const card = fs.readFileSync(path.join(root, 'src/components/GameCard.astro'), 'utf8');
@@ -198,7 +201,7 @@ test('generated publication output has one complete SEO and semantic contract pe
   const dist = path.join(root, 'dist');
   if (!fs.existsSync(dist)) return;
   const newsSlugs = ['que-es-pilopia', 'por-que-creamos-multiplo', 'boxio-un-clasico-que-sigue-dando-juego', 'juegos-hechos-con-carino'];
-  const generatedRoutes = ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'novedades', ...newsSlugs.map((slug) => `novedades/${slug}`), 'nosotros', 'apoyanos'];
+  const generatedRoutes = ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'juegos/picas-fijas', 'novedades', ...newsSlugs.map((slug) => `novedades/${slug}`), 'nosotros', 'apoyanos'];
   for (const route of generatedRoutes) {
     const html = fs.readFileSync(path.join(dist, route, 'index.html'), 'utf8');
     for (const marker of ['lang="es"', 'name="description"', 'rel="canonical"', 'property="og:url"', 'property="og:image"', 'name="twitter:card"', 'application/ld+json']) assert.match(html, new RegExp(marker.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `${route || '/'} missing ${marker}`);
