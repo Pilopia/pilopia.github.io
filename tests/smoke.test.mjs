@@ -277,3 +277,11 @@ test('catalog uses a static hero and dynamic accessible filters', () => {
  assert.match(css, /:is\(\.parallax-hero, \.catalog-hero\)[^{]*\{[^}]*-webkit-text-stroke:0;[^}]*text-shadow:0 0 6px var\(--ivory\)/);
  assert.doesNotMatch(css, /-webkit-text-stroke:\s*(?:4|2\.5)px/);
  });
+
+ test('home parallax starts with visible artwork and retains movement', () => {
+ const css = fs.readFileSync(path.join(root, 'src/styles/global.css'), 'utf8');
+ const layout = fs.readFileSync(path.join(root, 'src/layouts/BaseLayout.astro'), 'utf8');
+ assert.match(css, /transform:translate3d\(0, 5%, 0\) scale\(1\.08\)/);
+ assert.match(layout, /5 - progress \* 10/);
+ assert.match(layout, /1\.08 - progress \* 0\.08/);
+ });
