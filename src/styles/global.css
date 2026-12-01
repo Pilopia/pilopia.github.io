@@ -376,27 +376,48 @@ html.js [data-reveal].is-revealed { opacity:1; transform:none; }
 
 /* Game-specific screenshot collages: composition, not overlays, creates legibility. */
 .catalog-hero.game-collage-hero {
-  background:var(--sand); display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);
-  align-items:center; gap:clamp(.5rem,2vw,2rem); padding-inline:clamp(.5rem,2vw,2rem);
+  background:var(--sand); display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.15fr);
+  align-items:center; gap:0; padding-inline:clamp(.5rem,1.2vw,1.25rem);
 }
 .catalog-hero.game-collage-hero::after { content:none; }
-.game-collage-copy { position:relative; min-width:0; padding-block:1.5rem; }
-.game-collage-copy .hero-line { font-size:clamp(2.4rem,5vw,5rem); line-height:1.04; text-wrap:balance; }
-.game-collage-copy .hero-summary { text-wrap:balance; }
-.game-collage-side { min-width:0; display:flex; align-items:center; justify-content:center; isolation:isolate; }
+.game-collage-copy { position:relative; min-width:0; padding-block:1.25rem; z-index:2; }
+.catalog-hero .game-collage-copy .hero-line { font-size:clamp(2.25rem,4.4vw,4.8rem); line-height:1.04; text-wrap:balance; margin:.35rem auto .8rem; text-shadow:none; }
+.game-collage-copy .hero-line em { color:var(--ultramarine); font-style:normal; }
+.catalog-hero .game-collage-copy .hero-summary { text-wrap:balance; text-shadow:none; }
+.game-hero-play { margin-top:1.2rem; }
+.game-collage-side { position:relative; min-width:0; height:100%; min-height:280px; display:flex; align-items:center; justify-content:center; isolation:isolate; z-index:1; }
 .game-collage-side img {
-  display:block; flex:0 0 auto; width:63%; max-width:260px; height:auto; max-height:clamp(190px,32svh,320px);
-  object-fit:contain; border-radius:.65rem; box-shadow:0 8px 22px rgba(30,27,24,.19);
-  transform:rotate(-8deg); background:transparent;
+  display:block; flex:0 0 auto; width:auto; height:auto; max-width:65%; max-height:clamp(220px,37svh,365px);
+  border-radius:.55rem; box-shadow:0 12px 25px rgba(30,27,24,.22);
+  transform:translate(-9%, -9%) rotate(-13deg); background:transparent;
 }
-.game-collage-side img + img { margin-left:-25%; transform:translateY(24px) rotate(8deg); }
-.game-collage-right img { transform:translateY(18px) rotate(-8deg); }
-.game-collage-right img + img { transform:rotate(8deg); }
+.game-collage-left img + img { max-height:clamp(190px,32svh,310px); margin-left:-16%; transform:translate(5%,14%) rotate(9deg); z-index:2; }
+.game-collage-right img { max-height:clamp(190px,31svh,300px); transform:translate(-4%,14%) rotate(-9deg); }
+.game-collage-right img + img { max-height:clamp(220px,37svh,365px); margin-left:-15%; transform:translate(8%,-12%) rotate(13deg); z-index:2; }
+.game-collage-hero[data-game="boxio"] .game-collage-side img { max-width:83%; }
+.game-collage-hero[data-game="boxio"] .game-collage-left img + img { margin-left:-43%; transform:translate(0,34%) rotate(10deg); }
+.game-collage-motifs { position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.game-collage-motifs span { position:absolute; display:grid; place-items:center; font-family:Outfit,sans-serif; font-weight:800; font-size:clamp(1.8rem,4vw,4rem); color:var(--ultramarine); line-height:1; opacity:.28; transform:rotate(-15deg); }
+.game-collage-motifs span:nth-child(1) { left:3%; top:8%; color:#D3432B; }
+.game-collage-motifs span:nth-child(2) { left:28%; bottom:4%; color:#1F8A65; transform:rotate(15deg); }
+.game-collage-motifs span:nth-child(3) { right:29%; top:5%; color:#E59F24; }
+.game-collage-motifs span:nth-child(4) { right:3%; bottom:5%; color:#D3432B; transform:rotate(12deg); }
+.game-collage-motifs span:nth-child(5) { left:19%; top:3%; }
+@media(prefers-reduced-motion:no-preference) {
+  .game-collage-side img { animation:game-collage-float 6s ease-in-out infinite; }
+  .game-collage-side img + img { animation-delay:-3s; }
+  @keyframes game-collage-float { 0%,100% { translate:0 0; } 50% { translate:0 -5px; } }
+}
+@media(max-width:900px) and (min-width:701px) {
+  .catalog-hero.game-collage-hero { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr); }
+  .game-collage-side img { max-width:72%; }
+}
 @media(max-width:700px) {
-  .catalog-hero.game-collage-hero { grid-template-columns:1fr 1fr; gap:.5rem; padding:1.2rem 1rem; }
+  .catalog-hero.game-collage-hero { grid-template-columns:1fr 1fr; gap:.5rem; padding:1.2rem 1rem 1.5rem; }
   .game-collage-copy { grid-column:1/-1; grid-row:1; padding-block:.5rem; }
-  .game-collage-side { grid-row:2; }
-  .game-collage-side img { width:auto; max-width:80%; max-height:125px; border-radius:.4rem; }
+  .game-collage-side { grid-row:2; min-height:0; height:150px; }
+  .game-collage-side img { width:auto; max-width:90%; max-height:140px; border-radius:.4rem; }
   .game-collage-side img + img { display:none; }
-  .game-collage-right img { transform:rotate(8deg); }
+  .game-collage-right img { max-height:140px; transform:rotate(8deg); }
+  .game-collage-motifs span:nth-child(3) { top:55%; right:43%; }
 }
