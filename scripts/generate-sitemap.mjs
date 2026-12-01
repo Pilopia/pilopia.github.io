@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const baseUrl = process.env.PUBLIC_SITE_URL?.trim()?.replace(/\/$/, '');
-const validBaseUrl = baseUrl && /^https:\/\/[^\s/]+$/.test(baseUrl) && baseUrl === 'https://beastie-studio.silverman.pro';
+const validBaseUrl = baseUrl && /^https:\/\/[^\s/]+$/.test(baseUrl) && baseUrl === 'https://pilopia.com';
 
 if (!validBaseUrl) {
   for (const file of ['dist/sitemap.xml', 'dist/sitemap-index.xml']) if (fs.existsSync(file)) fs.rmSync(file);
@@ -10,7 +10,7 @@ if (!validBaseUrl) {
   process.exit(0);
 }
 
-const routes = ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'novedades', 'nosotros', 'apoyanos'];
+const routes = ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'juegos/picas-fijas', 'novedades', 'nosotros', 'apoyanos'];
 const newsDir = path.join('dist', 'novedades');
 for (const entry of fs.existsSync(newsDir) ? fs.readdirSync(newsDir, { withFileTypes: true }) : []) if (entry.isDirectory() && fs.existsSync(path.join(newsDir, entry.name, 'index.html'))) routes.push(`novedades/${entry.name}`);
 const urls = routes.map((route) => `  <url><loc>${baseUrl}${route ? `/${route}` : '/'}</loc></url>`).join('\n');

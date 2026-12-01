@@ -186,8 +186,8 @@ test('news index and details use generated internal slugs and article metadata',
 
 test('SEO model normalizes canonicals and omits unknown structured-data fields', async () => {
   const { canonicalUrl, cleanObject, pageSchema } = await import('../src/data/seo.js');
-  assert.equal(canonicalUrl('/juegos/index.html/'), 'https://beastie-studio.silverman.pro/juegos');
-  assert.equal(canonicalUrl('/'), 'https://beastie-studio.silverman.pro/');
+  assert.equal(canonicalUrl('/juegos/index.html/'), 'https://pilopia.com/juegos');
+  assert.equal(canonicalUrl('/'), 'https://pilopia.com/');
   assert.doesNotThrow(() => canonicalUrl('/juegos', 'https://example.test'));
   assert.throws(() => canonicalUrl('/juegos', 'http://localhost:4321'));
   const schema = pageSchema({ pathname: '/juegos/multiplo', breadcrumbs: [{ name: 'Inicio', url: '/' }, { name: 'Múltiplo' }], entity: { '@type': 'VideoGame', name: 'Múltiplo', author: undefined } });
@@ -223,7 +223,7 @@ test('generated publication output has one complete SEO and semantic contract pe
     assert.doesNotMatch(sitemap, /index\.html|localhost|https:\/\/[^\s<]+\/\//);
   }
   const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
-  if (fs.existsSync(sitemapPath)) assert.match(robots, /Sitemap: https:\/\/beastie-studio\.silverman\.pro\/sitemap\.xml/);
+  if (fs.existsSync(sitemapPath)) assert.match(robots, /Sitemap: https:\/\/pilopia\.com\/sitemap\.xml/);
   else assert.doesNotMatch(robots, /Sitemap:\s*https?:\/\//, 'Unverified publication must not invent a sitemap URL');
 });
 

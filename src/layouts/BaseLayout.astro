@@ -4,7 +4,7 @@ import { canonicalUrl, defaultSocialImage, pageSchema } from '../data/seo.js';
 
 const { title, description = 'Pilopia: juegos hechos con cariño.', activePath = Astro.url.pathname, image = defaultSocialImage, imageAlt = 'Logo de Pilopia', type = 'website', breadcrumbs = [], entity } = Astro.props;
 const pathname = Astro.url.pathname;
-const siteUrl = Astro.site?.origin || 'https://beastie-studio.silverman.pro';
+const siteUrl = Astro.site?.origin || 'https://pilopia.com';
 const canonical = canonicalUrl(pathname, siteUrl);
 const socialImage = new URL(image, siteUrl).href;
 const structuredData = pageSchema({ siteUrl, pathname, breadcrumbs, entity });

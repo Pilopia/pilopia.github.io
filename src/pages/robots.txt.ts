@@ -1,4 +1,4 @@
-const siteUrl = 'https://beastie-studio.silverman.pro';
+const siteUrl = 'https://pilopia.com';
 
 export function GET({ site }) {
   const configured = site?.origin === siteUrl && Boolean(import.meta.env.PUBLIC_SITE_URL);
