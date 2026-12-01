@@ -141,7 +141,7 @@ async function runBrowserChecks() {
       assert.equal(await page.locator('.support-index .editorial-hero').count(), 1);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
       await page.goto(`${BASE_URL}/index.html`, { waitUntil: 'domcontentloaded' });
-      for (const expectedUrl of ['https://multiplo.silverman.pro/', 'https://boxio.silverman.pro/', 'https://picas.silverman.pro/']) {
+      for (const expectedUrl of ['https://pilopia.com/multiplo/', 'https://pilopia.com/boxio/', 'https://pilopia.com/picas-fijas/']) {
         assert.equal(await page.$$eval(`.game-card a[href="${expectedUrl}"]`, (links) => links.length), 1, `Home must map Jugar to ${expectedUrl}`);
       }
       await page.goto(`${BASE_URL}/juegos/`, { waitUntil: 'domcontentloaded' });
@@ -314,13 +314,13 @@ async function runBrowserChecks() {
       know: card.querySelector('a[href^="/juegos/"]')?.getAttribute('href'),
     })));
     assert.deepEqual(catalogGames, [
-      { name: 'Múltiplo', play: 'https://multiplo.silverman.pro/', know: '/juegos/multiplo' },
-      { name: 'Boxio', play: 'https://boxio.silverman.pro/', know: '/juegos/boxio' },
-      { name: 'Picas y Fijas', play: 'https://picas.silverman.pro/', know: '/juegos/picas-fijas' },
+      { name: 'Múltiplo', play: 'https://pilopia.com/multiplo/', know: '/juegos/multiplo' },
+      { name: 'Boxio', play: 'https://pilopia.com/boxio/', know: '/juegos/boxio' },
+      { name: 'Picas y Fijas', play: 'https://pilopia.com/picas-fijas/', know: '/juegos/picas-fijas' },
     ]);
     for (const slug of ['multiplo', 'boxio', 'picas-fijas']) {
       await page.goto(`${BASE_URL}/juegos/${slug}/index.html`, { waitUntil: 'domcontentloaded' });
-      const expectedUrl = slug === 'multiplo' ? 'https://multiplo.silverman.pro/' : slug === 'boxio' ? 'https://boxio.silverman.pro/' : 'https://picas.silverman.pro/';
+      const expectedUrl = slug === 'multiplo' ? 'https://pilopia.com/multiplo/' : slug === 'boxio' ? 'https://pilopia.com/boxio/' : 'https://pilopia.com/picas-fijas/';
       assert.equal(await page.$eval(`a[href="${expectedUrl}"]`, (link) => link.textContent.includes('Jugar')), true, `Verified ${slug} must expose Jugar`);
       assert.equal(await page.$eval('.game-detail a[href="/juegos"]', (link) => link.textContent.includes('Conocer')), true, `${slug} must retain internal Conocer`);
       assert.equal(await page.$eval('.game-detail-visual img', (image) => image.complete && image.naturalWidth > 0), true);
