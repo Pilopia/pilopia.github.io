@@ -22,7 +22,6 @@ const related = (await getCollection('news'))
     <header class:list={['catalog-hero', 'article-panorama', { 'article-panorama-no-image': !data.heroImage }]}>
       {data.heroImage && <img class="catalog-hero-image" src={data.heroImage} alt="" width="1200" height="675" fetchpriority="high" decoding="async" />}
       <div class="shell catalog-hero-copy">
-        <p class="eyebrow hero-eyebrow">{data.category}</p>
         <h1 class="hero-line">{data.title}</h1>
         <p class="lead hero-summary">{data.summary}</p>
       </div>

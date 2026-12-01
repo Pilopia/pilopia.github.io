@@ -296,3 +296,11 @@ test('catalog uses a static hero and dynamic accessible filters', () => {
  assert.ok(page.indexOf('</header>') < page.indexOf('class="breadcrumb"'));
  assert.match(page, /<Content \/>/);
  });
+
+ test('article hero sits flush below the header and shares the normal image treatment', () => {
+ const page = fs.readFileSync(path.join(root, 'src/pages/novedades/[slug].astro'), 'utf8');
+ const css = fs.readFileSync(path.join(root, 'src/styles/global.css'), 'utf8');
+ assert.doesNotMatch(page, /class="eyebrow hero-eyebrow"/);
+ assert.match(css, /\.journal-article \{ padding-top:0;/);
+ assert.doesNotMatch(css, /\.journal-article \.article-panorama::after/);
+ });
