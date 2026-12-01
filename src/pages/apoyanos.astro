@@ -24,7 +24,7 @@ const local = channels.filter(channel => channel.destinationType === 'recipient'
     </section>
     <section class="section section-warm support-methods" aria-labelledby="support-options-title">
       <div class="shell">
-        <div class="section-heading"><p class="eyebrow">Formas de apoyar</p><h2 id="support-options-title">Elige la que prefieras.</h2><p>Estamos preparando distintas opciones. Los canales aparecerán disponibles cuando estén verificados.</p></div>
+        <div class="section-heading"><p class="eyebrow">Formas de apoyar</p><h2 id="support-options-title">Elige la que prefieras.</h2><p>Puedes apoyar desde Colombia mediante QR Bre-B. Las demás opciones estarán disponibles cuando estén verificadas.</p></div>
         {international.length > 0 && <div class="support-method-group"><h3>Desde cualquier lugar</h3><div class="support-method-grid">{international.map(channel => <SupportChannel channel={channel} />)}</div></div>}
         {local.length > 0 && <div class="support-method-group"><h3>Desde Colombia</h3><div class="support-method-grid">{local.map(channel => <SupportChannel channel={channel} />)}</div></div>}
       </div>
