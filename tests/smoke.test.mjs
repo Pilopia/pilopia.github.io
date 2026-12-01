@@ -271,3 +271,9 @@ test('catalog uses a static hero and dynamic accessible filters', () => {
  test('all secondary editorial pages use local static hero artwork', () => { for (const name of ['novedades','nosotros','apoyanos']) { const page = fs.readFileSync(path.join(root, 'src/pages', name + '.astro'), 'utf8'); assert.match(page, /catalog-hero-image/); assert.ok(page.includes('/assets/v5/hero-' + name + '.jpg')); assert.ok(fs.existsSync(path.join(root, 'public/assets/v5/hero-' + name + '.jpg'))); } });
 
  test('support logos are local monochrome SVG assets', () => { for (const name of ['patreon','kofi','paypal','nequi','daviplata']) { const svg = fs.readFileSync(path.join(root,'public/assets/support', name + '.svg'),'utf8'); assert.match(svg, /#1E1B18/); assert.match(svg, /<svg/); } });
+
+ test('illustrated heroes share a soft text halo without glyph outlines', () => {
+ const css = fs.readFileSync(path.join(root, 'src/styles/global.css'), 'utf8');
+ assert.match(css, /:is\(\.parallax-hero, \.catalog-hero\)[^{]*\{[^}]*-webkit-text-stroke:0;[^}]*text-shadow:0 0 6px var\(--ivory\)/);
+ assert.doesNotMatch(css, /-webkit-text-stroke:\s*(?:4|2\.5)px/);
+ });
