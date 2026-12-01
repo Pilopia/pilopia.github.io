@@ -66,9 +66,9 @@ test('catalog data maps each game to one canonical public URL', async () => {
   const { games } = await import('../src/data/games.js');
   assert.equal(games.length, 3);
   assert.deepEqual(Object.fromEntries(games.map(({ slug, publicUrl }) => [slug, publicUrl])), {
-    multiplo: 'https://multiplo.silverman.pro/',
-    boxio: 'https://boxio.silverman.pro/',
-    'picas-fijas': 'https://picas.silverman.pro/',
+    multiplo: 'https://pilopia.com/multiplo/',
+    boxio: 'https://pilopia.com/boxio/',
+    'picas-fijas': 'https://pilopia.com/picas-fijas/',
   });
   assert.equal(new Set(games.map((game) => game.publicUrl)).size, games.length);
   assert.ok(games.every((game) => new URL(game.publicUrl).protocol === 'https:'));
