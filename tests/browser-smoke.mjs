@@ -20,7 +20,7 @@ if (!browserChild) {
 
 // 2. Validate expected static files exist
 const newsSlugs = ['que-es-pilopia', 'por-que-creamos-multiplo', 'boxio-un-clasico-que-sigue-dando-juego', 'juegos-hechos-con-carino'];
-const routes = ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'novedades', 'nosotros', 'apoyanos'];
+const routes = ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'juegos/picas-fijas', 'novedades', 'nosotros', 'apoyanos'];
 const allRoutes = [...routes.slice(0, 5), ...newsSlugs.map((slug) => `novedades/${slug}`), ...routes.slice(5)];
 for (const route of allRoutes) {
   const filePath = `dist/${route ? `${route}/` : ''}index.html`;
@@ -67,8 +67,8 @@ const captureDir = path.join(evidenceDir, 'captures');
 fs.mkdirSync(captureDir, { recursive: true });
 const browserEvidence = { mode: browserMode, viewport: browserMode === 'mobile' ? { width: 375, height: 812 } : { width: 1440, height: 900 }, routes: {} };
 const captureRoutes = browserMode === 'desktop'
-  ? ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'nosotros', 'novedades', 'novedades/por-que-creamos-multiplo', 'apoyanos']
-  : ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'novedades', 'apoyanos'];
+  ? ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'juegos/picas-fijas', 'nosotros', 'novedades', 'novedades/por-que-creamos-multiplo', 'apoyanos']
+  : ['', 'juegos', 'juegos/multiplo', 'juegos/boxio', 'juegos/picas-fijas', 'novedades', 'apoyanos'];
 
 async function runBrowserChecks() {
   const browser = await puppeteer.launch({
@@ -141,11 +141,11 @@ async function runBrowserChecks() {
       assert.equal(await page.locator('.support-index .editorial-hero').count(), 1);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
       await page.goto(`${BASE_URL}/index.html`, { waitUntil: 'domcontentloaded' });
-      for (const expectedUrl of ['https://multiplo.silverman.pro/', 'https://boxio.silverman.pro/']) {
+      for (const expectedUrl of ['https://multiplo.silverman.pro/', 'https://boxio.silverman.pro/', 'https://picas.silverman.pro/']) {
         assert.equal(await page.$$eval(`.game-card a[href="${expectedUrl}"]`, (links) => links.length), 1, `Home must map Jugar to ${expectedUrl}`);
       }
       await page.goto(`${BASE_URL}/juegos/`, { waitUntil: 'domcontentloaded' });
-      assert.equal(await page.$$eval('.game-card a[href^="https://"]', (links) => links.length), 2);
+      assert.equal(await page.$eval('.game-card a[href^="https://"]', (links) => links.length), 3);
       const assetChecks = await page.evaluate(async () => {
         const urls = [...document.querySelectorAll('img')].map((image) => image.currentSrc || image.src);
         const responses = await Promise.all(urls.map(async (url) => ({ url, status: (await fetch(url)).status })));
@@ -155,8 +155,8 @@ async function runBrowserChecks() {
       assert.ok(assetChecks.every(({ status }) => status === 200), `Public image responses must be 200: ${JSON.stringify(assetChecks)}`);
       assert.equal(await page.$eval('.catalog-grid', el => getComputedStyle(el).display), 'grid');
       const compositionChecks = await page.$$eval('.catalog-card img', (images) => images.map((image) => ({ src: image.getAttribute('src'), fit: getComputedStyle(image).objectFit, ratio: image.naturalWidth / image.naturalHeight })));
-      assert.ok(compositionChecks.every(({ src }) => src.includes('multiplo') || src.includes('boxio')), 'Catalog images must reflect the games');
-      assert.ok(compositionChecks.length === 2, 'Catalog must contain both images');
+      assert.ok(compositionChecks.every(({ src }) => src.includes('multiplo') || src.includes('boxio') || src.includes('picafixa')), 'Catalog images must reflect the games');
+      assert.ok(compositionChecks.length === 3, 'Catalog must contain three images');
       await page.goto(`${BASE_URL}/index.html`, { waitUntil: 'domcontentloaded' });
       await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); });
       const desktopHeroOffsets = [];
@@ -254,7 +254,7 @@ async function runBrowserChecks() {
     const cls = await page.evaluate(() => performance.getEntriesByType('layout-shift').reduce((sum, entry) => sum + (entry.hadRecentInput ? 0 : entry.value), 0));
     assert.ok(Number.isFinite(cls), 'CLS measurement must be numeric');
     console.log(`E2E mobile: home hero stages=${JSON.stringify(heroOffsets)} CLS=${cls}`);
-    assert.equal(await page.$$eval('.game-slide', (slides) => slides.length), 2, 'Home carousel must derive two slides from games data');
+    assert.equal(await page.$$eval('.game-slide', (slides) => slides.length), 3, 'Home carousel must derive three slides from games data');
     await page.click('[data-carousel-next]');
     assert.equal(await page.$eval('[data-slide="1"]', (slide) => slide.getAttribute('aria-hidden') === 'false' && !slide.inert), true, 'Carousel next control must change active slide');
     assert.notEqual(await page.$eval('.game-carousel-track', (track) => getComputedStyle(track).transform), 'none', 'Carousel must move a visible track');
@@ -307,7 +307,7 @@ async function runBrowserChecks() {
     assert.equal(await page.$eval('.footer-support', (link) => link.getAttribute('href')), '/apoyanos', 'Footer support link must target /apoyanos');
 
     await page.goto(`${BASE_URL}/juegos/index.html`, { waitUntil: 'domcontentloaded' });
-    assert.equal(await page.$$eval('.game-card', (cards) => cards.length), 2, 'Catalog must contain exactly two games');
+    assert.equal(await page.$$eval('.game-card', (cards) => cards.length), 3, 'Catalog must contain three games');
     const catalogGames = await page.$$eval('.game-card', (cards) => cards.map((card) => ({
       name: card.dataset.name,
       play: card.querySelector('a[href^="https://"]')?.getAttribute('href'),
@@ -316,10 +316,11 @@ async function runBrowserChecks() {
     assert.deepEqual(catalogGames, [
       { name: 'Múltiplo', play: 'https://multiplo.silverman.pro/', know: '/juegos/multiplo' },
       { name: 'Boxio', play: 'https://boxio.silverman.pro/', know: '/juegos/boxio' },
+      { name: 'Picas y Fijas', play: 'https://picas.silverman.pro/', know: '/juegos/picas-fijas' },
     ]);
-    for (const slug of ['multiplo', 'boxio']) {
+    for (const slug of ['multiplo', 'boxio', 'picas-fijas']) {
       await page.goto(`${BASE_URL}/juegos/${slug}/index.html`, { waitUntil: 'domcontentloaded' });
-      const expectedUrl = slug === 'multiplo' ? 'https://multiplo.silverman.pro/' : 'https://boxio.silverman.pro/';
+      const expectedUrl = slug === 'multiplo' ? 'https://multiplo.silverman.pro/' : slug === 'boxio' ? 'https://boxio.silverman.pro/' : 'https://picas.silverman.pro/';
       assert.equal(await page.$eval(`a[href="${expectedUrl}"]`, (link) => link.textContent.includes('Jugar')), true, `Verified ${slug} must expose Jugar`);
       assert.equal(await page.$eval('.game-detail a[href="/juegos"]', (link) => link.textContent.includes('Conocer')), true, `${slug} must retain internal Conocer`);
       assert.equal(await page.$eval('.game-detail-visual img', (image) => image.complete && image.naturalWidth > 0), true);
