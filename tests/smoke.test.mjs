@@ -307,3 +307,12 @@ test('catalog uses a static hero and dynamic accessible filters', () => {
  assert.match(css, /\.journal-article \{ padding-top:0;/);
  assert.doesNotMatch(css, /\.journal-article \.article-panorama::after/);
  });
+
+ test('game heroes display original screenshot collages without an overlay', () => {
+ const page = fs.readFileSync(path.join(root, 'src/pages/juegos/[slug].astro'), 'utf8');
+ const css = fs.readFileSync(path.join(root, 'src/styles/global.css'), 'utf8');
+ assert.match(page, /game-collage-hero/);
+ assert.match(page, /game\.primaryScreenshot/);
+ assert.match(page, /game\.gallery/);
+ assert.match(css, /\.catalog-hero\.game-collage-hero::after \{ content:none; \}/);
+ });
