@@ -40,7 +40,7 @@ test('shared visual classes have imported global rules', () => {
 test('support channels are declarative and pending channels are not actionable', async () => {
   const support = await import('../src/data/support.js');
   assert.deepEqual(support.visibleSupportChannels().map((channel) => channel.name), ['Patreon', 'Ko-fi', 'PayPal', 'Nequi', 'Daviplata']);
-  assert.equal(support.visibleSupportChannels().some(support.isActionable), false);
+  assert.deepEqual(support.visibleSupportChannels().filter(support.isActionable).map(channel => channel.name), ['Nequi', 'Daviplata']);
   const enabled = { name: 'Test', status: 'verificado', destinationType: 'url', approvedValue: 'https://example.test/support' };
   assert.equal(support.isActionable(enabled), true);
   assert.deepEqual(support.visibleSupportChannels([enabled]), [enabled]);

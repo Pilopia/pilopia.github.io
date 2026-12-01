@@ -11,6 +11,7 @@ const brands = {
   Daviplata: { file: 'daviplata', wordmark: true, description: 'Desde tu celular.' },
 };
 const brand = brands[channel.name];
+const dialogId = `support-qr-${brand?.file ?? 'payment'}`;
 ---
 <article class="support-card" data-status={channel.status}>
   <div class:list={['support-card-content', { 'support-card-with-brand': brand, 'support-card-wordmark': brand?.wordmark }]}>
@@ -21,5 +22,26 @@ const brand = brands[channel.name];
       {brand && <p class="support-card-description">{brand.description}</p>}
     </div>
   </div>
-  {actionable ? (channel.destinationType === 'url' ? <a class="button button-secondary" href={channel.approvedValue} rel="noopener noreferrer">Visitar {channel.name}</a> : <p class="support-recipient">{channel.approvedValue}</p>) : <p class="support-pending" role="status">Próximamente</p>}
+  {actionable ? (channel.destinationType === 'url' ? <a class="button button-secondary" href={channel.approvedValue} rel="noopener noreferrer">Visitar {channel.name}</a> : channel.qr ? <button type="button" class="button button-secondary" data-qr-open={dialogId} aria-haspopup="dialog" aria-controls={dialogId}>Ver código QR</button> : <p class="support-recipient">{channel.approvedValue}</p>) : <p class="support-pending" role="status">Próximamente</p>}
 </article>
+
+{actionable && channel.qr && <dialog id={dialogId} class="support-qr-dialog" aria-labelledby={`${dialogId}-title`}>
+  <form method="dialog" class="support-qr-close"><button type="submit" aria-label="Cerrar">×</button></form>
+  <h2 id={`${dialogId}-title`}>Apoya con {channel.name}</h2>
+  <p>Escanea el código desde tu banco o billetera digital compatible con Bre-B. Verifica el destinatario antes de confirmar el aporte.</p>
+  <img src={channel.approvedValue} alt={`Código QR de pago Bre-B para ${channel.name}`} width="744" height="744" />
+  <a class="button button-secondary" href={channel.approvedValue} download>Guardar QR</a>
+</dialog>}
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-qr-open]')) {
+    const dialog = document.getElementById(button.dataset.qrOpen ?? '');
+    if (!(dialog instanceof HTMLDialogElement)) continue;
+    button.addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => button.focus());
+  }
+</script>

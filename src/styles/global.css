@@ -443,3 +443,11 @@ html.js [data-reveal].is-revealed { opacity:1; transform:none; }
 @media(min-width:701px) { .game-carousel { --visible-games:2; } }
 @media(min-width:1000px) { .game-carousel { --visible-games:3; } }
 @media(prefers-reduced-motion:reduce) { .game-carousel .game-carousel-track { transform:translate3d(var(--carousel-offset,0px),0,0) !important; transition:none; } }
+
+.support-qr-dialog { position:fixed; box-sizing:border-box; width:min(440px,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); overflow:auto; padding:1.5rem; margin:auto; border:1px solid var(--line); border-radius:1.2rem; background:var(--ivory); color:var(--ink); text-align:center; box-shadow:0 18px 60px #0003; }
+.support-qr-dialog::backdrop { background:rgba(30,27,24,.55); }
+.support-qr-dialog h2 { font-size:1.65rem; margin:.5rem 1rem .8rem; }
+.support-qr-dialog p { font-size:.95rem; line-height:1.5; }
+.support-qr-dialog img { display:block; width:min(100%,340px); height:auto; margin:1rem auto; background:white; }
+.support-qr-close { display:flex; justify-content:flex-end; }
+.support-qr-close button { background:transparent; border:1px solid var(--line); border-radius:50%; width:44px; height:44px; font-size:1.6rem; cursor:pointer; color:var(--ink); }
