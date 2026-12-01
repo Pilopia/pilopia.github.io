@@ -323,7 +323,8 @@ async function runBrowserChecks() {
     assert.match(await page.$eval('h1', (el) => el.textContent), /Más juegos/);
     assert.equal(await page.$$eval('.support-card', (cards) => cards.length), 5, 'Inactive Vaki must not be rendered');
     assert.equal(await page.$$eval('.support-card a', (links) => links.length), 0, 'Pending support channels must not expose links');
-    assert.ok(await page.$eval('.support-sharing a[href^="/juegos/"]', (links) => links.length) >= 2);
+    assert.equal(await page.$eval('.support-sharing a', links => links.length), 1);
+    assert.equal(await page.$eval('.support-sharing a', link => link.getAttribute('href')), '/juegos');
     assert.equal(await page.locator('.support-index .editorial-hero').count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false, 'Horizontal overflow detected on support page');
     await captureFullRoutes();
