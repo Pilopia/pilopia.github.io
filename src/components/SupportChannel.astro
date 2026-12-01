@@ -3,8 +3,23 @@ import { isActionable } from '../data/support.js';
 
 const { channel } = Astro.props;
 const actionable = isActionable(channel);
+const brands = {
+  Patreon: { file: 'patreon', wordmark: false, description: 'Apóyanos mes a mes.' },
+  'Ko-fi': { file: 'kofi', wordmark: false, description: 'Invítanos a un café.' },
+  PayPal: { file: 'paypal', wordmark: false, description: 'Desde cualquier lugar.' },
+  Nequi: { file: 'nequi', wordmark: true, description: 'Desde tu celular.' },
+  Daviplata: { file: 'daviplata', wordmark: true, description: 'Desde tu celular.' },
+};
+const brand = brands[channel.name];
 ---
 <article class="support-card" data-status={channel.status}>
-  <div><p class="support-card-type">{channel.detail}</p><h4>{channel.name}</h4></div>
+  <div class="support-card-content">
+    <h4 class:list={['support-brand', { 'support-brand-wordmark': brand?.wordmark }]}>
+      {brand && <img src={`/assets/support/${brand.file}.svg`} alt={brand.wordmark ? channel.name : ''} decoding="async" />}
+      {!brand?.wordmark && <span>{channel.name}</span>}
+    </h4>
+    <p class="support-card-type">{channel.detail}</p>
+    {brand && <p class="support-card-description">{brand.description}</p>}
+  </div>
   {actionable ? (channel.destinationType === 'url' ? <a class="button button-secondary" href={channel.approvedValue} rel="noopener noreferrer">Visitar {channel.name}</a> : <p class="support-recipient">{channel.approvedValue}</p>) : <p class="support-pending" role="status">Próximamente</p>}
 </article>

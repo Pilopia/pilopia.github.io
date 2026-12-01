@@ -45,9 +45,9 @@ test('support channels are declarative and pending channels are not actionable',
   assert.equal(support.isActionable(enabled), true);
   assert.deepEqual(support.visibleSupportChannels([enabled]), [enabled]);
   const page = fs.readFileSync(path.join(root, 'src/pages/apoyanos.astro'), 'utf8');
-  assert.match(page, /Tu aporte es completamente voluntario/);
-  assert.match(page, /También puedes ayudar compartiendo/);
-  assert.match(page, /editorial-hero section section-tint/);
+  assert.match(page, /Apoyar es completamente voluntario/);
+  assert.match(page, /Los buenos juegos se comparten/);
+  assert.match(page, /catalog-hero/);
   assert.match(page, /visibleSupportChannels\(\)/);
   assert.doesNotMatch(page, /illustration-apoyanos\.png/);
   assert.doesNotMatch(page, /https?:\/\/|href=["']#/);
@@ -269,3 +269,5 @@ test('catalog uses a static hero and dynamic accessible filters', () => {
 });
 
  test('all secondary editorial pages use local static hero artwork', () => { for (const name of ['novedades','nosotros','apoyanos']) { const page = fs.readFileSync(path.join(root, 'src/pages', name + '.astro'), 'utf8'); assert.match(page, /catalog-hero-image/); assert.ok(page.includes('/assets/v5/hero-' + name + '.jpg')); assert.ok(fs.existsSync(path.join(root, 'public/assets/v5/hero-' + name + '.jpg'))); } });
+
+ test('support logos are local monochrome SVG assets', () => { for (const name of ['patreon','kofi','paypal','nequi','daviplata']) { const svg = fs.readFileSync(path.join(root,'public/assets/support', name + '.svg'),'utf8'); assert.match(svg, /#1E1B18/); assert.match(svg, /<svg/); } });
