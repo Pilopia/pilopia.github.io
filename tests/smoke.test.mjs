@@ -285,3 +285,14 @@ test('catalog uses a static hero and dynamic accessible filters', () => {
  assert.match(layout, /5 - progress \* 10/);
  assert.match(layout, /1\.08 - progress \* 0\.08/);
  });
+
+ test('articles use the shared panoramic hero without duplicating the cover', () => {
+ const page = fs.readFileSync(path.join(root, 'src/pages/novedades/[slug].astro'), 'utf8');
+ assert.match(page, /article-panorama/);
+ assert.match(page, /catalog-hero-image/);
+ assert.match(page, /hero-line/);
+ assert.match(page, /hero-summary/);
+ assert.doesNotMatch(page, /class="article-hero"/);
+ assert.ok(page.indexOf('</header>') < page.indexOf('class="breadcrumb"'));
+ assert.match(page, /<Content \/>/);
+ });

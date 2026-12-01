@@ -117,11 +117,17 @@ async function runBrowserChecks() {
         await page.setViewport({ width: 1280, height: 800 });
         await page.goto(`${BASE_URL}/novedades/${slug}/`, { waitUntil: 'domcontentloaded' });
         const articleChecks = await page.evaluate(() => ({
+          panorama: !!document.querySelector('.article-panorama .hero-line'),
+          covers: document.querySelectorAll('.article-panorama .catalog-hero-image').length,
+          duplicateCover: !!document.querySelector('.article-hero'),
           heading: document.querySelector('h1')?.textContent ?? '',
           breadcrumb: document.querySelector('.breadcrumb a')?.getAttribute('href'),
           gamesCta: document.querySelector('.article-actions a[href="/juegos"]')?.getAttribute('href'),
           description: document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '',
         }));
+        assert.equal(articleChecks.panorama, true);
+        assert.equal(articleChecks.covers, 1);
+        assert.equal(articleChecks.duplicateCover, false);
         assert.ok(articleChecks.heading.length > 10, `Article heading missing for ${slug}`);
         assert.equal(articleChecks.breadcrumb, '/novedades');
         assert.equal(articleChecks.gamesCta, '/juegos');
