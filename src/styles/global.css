@@ -421,3 +421,25 @@ html.js [data-reveal].is-revealed { opacity:1; transform:none; }
   .game-collage-right img { max-height:140px; transform:rotate(8deg); }
   .game-collage-motifs span:nth-child(3) { top:55%; right:43%; }
 }
+
+/* Compact home-only game carousel; catalog cards remain unchanged. */
+.game-carousel { --visible-games:1; --game-gap:1rem; }
+.game-carousel .game-carousel-viewport { padding:0; overflow:hidden; }
+.game-carousel .game-carousel-track { position:relative; gap:var(--game-gap); min-height:0; transform:translate3d(var(--carousel-offset,0px),0,0); align-items:stretch; }
+.game-carousel .game-slide { flex:0 0 calc((100% - (var(--visible-games) - 1)*var(--game-gap))/var(--visible-games)); }
+.game-carousel:not([data-enhanced]) .game-carousel-track { flex-wrap:wrap; }
+.game-carousel .carousel-controls { margin-top:1rem; }
+.game-carousel .carousel-controls[hidden], .game-carousel .carousel-dot[hidden] { display:none; }
+.game-carousel .carousel-arrow:disabled { opacity:.35; cursor:default; }
+.home-game-card { background:var(--ivory); border:1px solid var(--line); border-radius:1rem; overflow:hidden; height:100%; display:flex; flex-direction:column; }
+.home-game-preview { aspect-ratio:16/9; background:var(--sand); display:flex; justify-content:center; align-items:center; gap:.65rem; padding:.8rem; overflow:hidden; }
+.home-game-preview img { display:block; width:auto; height:auto; max-width:48%; max-height:100%; border-radius:.35rem; box-shadow:0 4px 12px rgba(30,27,24,.14); object-fit:contain; }
+.home-game-copy { padding:1rem; display:flex; flex-direction:column; flex:1; gap:.5rem; }
+.home-game-copy h3 { font-size:clamp(1.4rem,2.3vw,1.85rem); margin:0; }
+.home-game-copy p { margin:0; line-height:1.5; font-size:.95rem; }
+.home-game-copy small { color:#605650; font-size:.75rem; }
+.home-game-copy .button-row { margin-top:auto; padding-top:.5rem; gap:.5rem; }
+.home-game-copy .button { min-height:44px; padding:.55rem .85rem; font-size:.9rem; }
+@media(min-width:701px) { .game-carousel { --visible-games:2; } }
+@media(min-width:1000px) { .game-carousel { --visible-games:3; } }
+@media(prefers-reduced-motion:reduce) { .game-carousel .game-carousel-track { transform:translate3d(var(--carousel-offset,0px),0,0) !important; transition:none; } }

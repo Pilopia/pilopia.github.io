@@ -5,10 +5,10 @@ const { games } = Astro.props;
 <div class="game-carousel" data-game-carousel data-game-count={games.length} aria-label="Juegos destacados" tabindex="0">
   <div class="game-carousel-viewport">
     <div class="game-carousel-track">
-      {games.map((game, index) => <div class="game-slide" data-slide={index} aria-hidden={index !== 0}><GameCard game={game} index={index} variant="home" /></div>)}
+      {games.map((game, index) => <div class="game-slide" data-slide={index} ><GameCard game={game} index={index} variant="home" /></div>)}
     </div>
   </div>
-  <div class="carousel-controls">
+  <div class="carousel-controls" hidden>
     <button class="carousel-arrow" type="button" data-carousel-prev aria-label="Juego anterior">←</button>
     <div class="carousel-dots" role="tablist" aria-label="Seleccionar juego">
       {games.map((game, index) => <button class="carousel-dot" type="button" role="tab" data-carousel-dot={index} aria-label={`Ver ${game.name}`} aria-selected={index === 0}></button>)}
@@ -17,26 +17,42 @@ const { games } = Astro.props;
   </div>
 </div>
 <script>
-  const root = document.querySelector('[data-game-carousel]');
+  const root = document.querySelector<HTMLElement>('[data-game-carousel]');
   if (root) {
-    const getSlides = () => [...root.querySelectorAll('[data-slide]')];
-    const dots = [...root.querySelectorAll('[data-carousel-dot]')];
+    const track = root.querySelector<HTMLElement>('.game-carousel-track')!;
+    const controls = root.querySelector<HTMLElement>('.carousel-controls')!;
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]')];
+    const previous = root.querySelector<HTMLButtonElement>('[data-carousel-prev]')!;
+    const nextButton = root.querySelector<HTMLButtonElement>('[data-carousel-next]')!;
     let active = 0;
-    const render = (next) => {
+    const getSlides = () => [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const visibleCount = () => Number(getComputedStyle(root).getPropertyValue('--visible-games')) || 1;
+    const render = (next: number) => {
       const slides = getSlides();
-      if (!slides.length) return;
-      active = (next + slides.length) % slides.length;
-      root.style.setProperty('--carousel-index', String(active));
-      slides.forEach((slide, index) => { const inactive = index !== active; slide.setAttribute('aria-hidden', String(inactive)); slide.inert = inactive; });
-      dots.forEach((dot, index) => { dot.setAttribute('aria-selected', String(index === active)); dot.classList.toggle('is-active', index === active); });
+      const visible = visibleCount();
+      const last = Math.max(0, slides.length - visible);
+      active = Math.max(0, Math.min(next, last));
+      const step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 0;
+      track.style.setProperty('--carousel-offset', `${-active * step}px`);
+      slides.forEach((slide,index) => {
+        const inactive = index < active || index >= active + visible;
+        slide.setAttribute('aria-hidden', String(inactive));
+        slide.inert = inactive;
+      });
+      controls.hidden = last === 0;
+      previous.disabled = active === 0;
+      nextButton.disabled = active === last;
+      dots.forEach((dot,index) => { dot.hidden = index > last; dot.setAttribute('aria-selected',String(index === active)); dot.classList.toggle('is-active',index === active); });
     };
-    root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => render(active - 1));
-    root.querySelector('[data-carousel-next]')?.addEventListener('click', () => render(active + 1));
-    dots.forEach((dot, index) => dot.addEventListener('click', () => render(index)));
-    root.addEventListener('keydown', (event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); render(active - 1); } if (event.key === 'ArrowRight') { event.preventDefault(); render(active + 1); } });
+    previous.addEventListener('click', () => render(active - 1));
+    nextButton.addEventListener('click', () => render(active + 1));
+    dots.forEach((dot,index) => dot.addEventListener('click',() => render(index)));
+    root.addEventListener('keydown', event => { if(event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); render(active + (event.key === 'ArrowRight' ? 1 : -1)); } });
     let startX = 0;
-    root.addEventListener('touchstart', (event) => { startX = event.changedTouches[0].clientX; }, { passive: true });
-    root.addEventListener('touchend', (event) => { const delta = event.changedTouches[0].clientX - startX; if (Math.abs(delta) > 40) render(active + (delta < 0 ? 1 : -1)); }, { passive: true });
+    root.addEventListener('touchstart', event => { startX = event.changedTouches[0].clientX; }, {passive:true});
+    root.addEventListener('touchend', event => { const delta = event.changedTouches[0].clientX - startX; if(Math.abs(delta)>40) render(active + (delta<0?1:-1)); }, {passive:true});
+    root.dataset.enhanced = 'true';
+    new ResizeObserver(() => render(active)).observe(root);
     render(0);
   }
 </script>
