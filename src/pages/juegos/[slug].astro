@@ -7,12 +7,15 @@ const { game } = Astro.props;
 const collage = [{ src: game.primaryScreenshot, width: game.primaryScreenshotWidth, height: game.primaryScreenshotHeight }, ...(game.gallery ?? [])].slice(0, 4);
 const left = collage.filter((_, index) => index % 2 === 0);
 const right = collage.filter((_, index) => index % 2 === 1);
+const motifs = game.slug === 'multiplo' ? ['×', '+', '3', '6', '='] : game.slug === 'boxio' ? ['□', '•', '┌', '□', '•'] : ['4', '2', '8', '?', '0'];
+const titleParts = game.slug === 'multiplo' ? ['Múl', 'tiplo'] : game.slug === 'boxio' ? ['Box', 'io'] : game.slug === 'picas-fijas' ? ['Picas y ', 'Fijas'] : [game.name, ''];
 ---
-<BaseLayout title={game.name} description={`${game.title} ${game.summary}`} activePath="/juegos" image={game.homeImage ?? game.primaryScreenshot} imageAlt={game.homeImageAlt ?? game.primaryScreenshotAlt} breadcrumbs={[{ name: 'Inicio', url: '/' }, { name: 'Juegos', url: '/juegos' }, { name: game.name }]} entity={{ '@type': 'VideoGame', name: game.name, description: game.summary, url: Astro.site ? new URL(`/juegos/${game.slug}`, Astro.site).href : undefined, image: Astro.site ? new URL(game.homeImage ?? game.primaryScreenshot, Astro.site).href : undefined, inLanguage: 'es' }}><header class="catalog-hero game-panorama game-collage-hero">
+<BaseLayout title={game.name} description={`${game.title} ${game.summary}`} activePath="/juegos" image={game.homeImage ?? game.primaryScreenshot} imageAlt={game.homeImageAlt ?? game.primaryScreenshotAlt} breadcrumbs={[{ name: 'Inicio', url: '/' }, { name: 'Juegos', url: '/juegos' }, { name: game.name }]} entity={{ '@type': 'VideoGame', name: game.name, description: game.summary, url: Astro.site ? new URL(`/juegos/${game.slug}`, Astro.site).href : undefined, image: Astro.site ? new URL(game.homeImage ?? game.primaryScreenshot, Astro.site).href : undefined, inLanguage: 'es' }}><header class="catalog-hero game-panorama game-collage-hero" data-game={game.slug}>
+  <div class="game-collage-motifs" aria-hidden="true">{motifs.map(motif => <span>{motif}</span>)}</div>
   <div class="game-collage-side game-collage-left" aria-hidden="true">
     {left.map(image => <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" />)}
   </div>
-  <div class="catalog-hero-copy game-collage-copy"><h1 class="hero-line">{game.name}</h1><p class="lead hero-summary">{game.title}</p></div>
+  <div class="catalog-hero-copy game-collage-copy"><h1 class="hero-line">{titleParts[0]}<em>{titleParts[1]}</em></h1><p class="lead hero-summary">{game.title}</p>{game.publicUrl && <a class="button button-primary game-hero-play" href={game.publicUrl} target="_blank" rel="noopener noreferrer">Jugar ahora <span aria-hidden="true">↗</span></a>}</div>
   <div class="game-collage-side game-collage-right" aria-hidden="true">
     {right.map(image => <img src={image.src} alt="" width={image.width} height={image.height} decoding="async" />)}
   </div>
