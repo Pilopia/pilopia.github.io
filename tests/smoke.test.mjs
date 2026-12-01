@@ -246,12 +246,12 @@ test('journal design is opt-in and filters count featured article once', () => {
 });
 
 
-test('about and news share the open editorial hero without parallax', () => {
+test('about and news share the static panoramic hero without parallax', () => {
  const about = fs.readFileSync(path.join(root, 'src/pages/nosotros.astro'), 'utf8');
  const news = fs.readFileSync(path.join(root, 'src/pages/novedades.astro'), 'utf8');
  const css = fs.readFileSync(path.join(root, 'src/styles/global.css'), 'utf8');
- assert.match(about, /class="editorial-hero section section-warm"/);
- assert.match(news, /journal-hero editorial-hero section section-tint/);
+ assert.match(about, /catalog-hero/);
+ assert.match(news, /catalog-hero/);
  assert.match(css, /\.editorial-hero \.lead[^}]*font-weight:600/);
  assert.doesNotMatch(about, /ParallaxHero|principle-card/);
  assert.match(about, /href="\/juegos"/);
@@ -267,3 +267,5 @@ test('catalog uses a static hero and dynamic accessible filters', () => {
  assert.match(catalog, /data-game-filter/);
  assert.match(catalog, /type="search"/);
 });
+
+ test('all secondary editorial pages use local static hero artwork', () => { for (const name of ['novedades','nosotros','apoyanos']) { const page = fs.readFileSync(path.join(root, 'src/pages', name + '.astro'), 'utf8'); assert.match(page, /catalog-hero-image/); assert.ok(page.includes('/assets/v5/hero-' + name + '.jpg')); assert.ok(fs.existsSync(path.join(root, 'public/assets/v5/hero-' + name + '.jpg'))); } });

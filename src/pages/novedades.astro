@@ -11,11 +11,12 @@ const categories = [...new Set(articles.map((article) => article.data.category))
 
 <BaseLayout title="Novedades" description="Historias, ideas y avances detrás de los juegos de Pilopia.">
   <section class="news-index">
-    <header class="journal-hero editorial-hero section section-tint">
-      <div class="shell">
-        <p class="eyebrow">Cuaderno de Pilopia</p>
-        <h1>Detrás del <em>juego.</em></h1>
-        <p class="lead">Ideas, descubrimientos y pequeñas historias de un estudio que nunca deja de jugar.</p>
+    <header class="catalog-hero">
+      <img class="catalog-hero-image" src="/assets/v5/hero-novedades.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async" />
+      <div class="shell catalog-hero-copy">
+        <p class="eyebrow hero-eyebrow">Cuaderno de Pilopia</p>
+        <h1 class="hero-line">Detrás del <em>juego.</em></h1>
+        <p class="lead hero-summary">Ideas, descubrimientos y pequeñas historias de un estudio que nunca deja de jugar.</p>
       </div>
     </header>
     <div class="shell">
