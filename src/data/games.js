@@ -25,7 +25,7 @@ export const games = [
       { src: '/assets/v5/screenshots/multiplo/multiplo-respuesta-correcta.webp', alt: 'Respuesta correcta en Múltiplo.', width: 746, height: 1178 },
       { src: '/assets/v5/screenshots/multiplo/multiplo-pregunta-2.webp', alt: 'Otra pregunta de multiplicación en Múltiplo.', width: 746, height: 1178 },
     ],
-    publicUrl: 'https://multiplo.silverman.pro/',
+    publicUrl: 'https://pilopia.com/multiplo/',
   },
   {
     slug: 'boxio',
@@ -52,7 +52,7 @@ export const games = [
       { src: '/assets/v5/screenshots/boxio/boxio-menu-modos.webp', alt: 'Menú de modos de Boxio.', width: 1247, height: 825 },
       { src: '/assets/v5/screenshots/boxio/boxio-partida-multibot.webp', alt: 'Partida multibot de Boxio.', width: 1247, height: 818 },
     ],
-    publicUrl: 'https://boxio.silverman.pro/',
+    publicUrl: 'https://pilopia.com/boxio/',
   },
   {
     slug: 'picas-fijas',
@@ -81,7 +81,7 @@ export const games = [
       { src: '/assets/v5/wireframes/picafixa/duelo.png', alt: 'Prototipo Stitch de duelo por turnos.', width: 780, height: 1768 },
       { src: '/assets/v5/wireframes/picafixa/resultados.png', alt: 'Prototipo Stitch de resultados y victoria.', width: 780, height: 1794 },
     ],
-    publicUrl: 'https://picas.silverman.pro/',
+    publicUrl: 'https://pilopia.com/picas-fijas/',
   },
 ];
 
