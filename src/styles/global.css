@@ -200,11 +200,11 @@ html.js [data-reveal].is-revealed { opacity:1; transform:none; }
 /* Home: open editorial support section, without an inner card. */
 .home-support-grid { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); align-items:center; gap:clamp(1.5rem, 5vw, 4rem); }
 .home-support-copy h2 { font-size:clamp(2rem, 3.5vw, 3rem); max-width:550px; }
-.home-support-copy > p:not(.eyebrow) { max-width:580px; line-height:1.7; margin:0 0 1.25rem; }
-.home-support-art { display:block; width:min(100%, 240px); height:auto; justify-self:center; }
+.home-support-copy > p:not(.eyebrow) { max-width:580px; line-height:1.7; margin:0; }
+.home-support-action { display:flex; justify-content:center; align-items:center; }
 @media (max-width:700px) {
   .home-support-grid { grid-template-columns:1fr; gap:1.5rem; }
-  .home-support-art { width:min(100%, 160px); }
+  .home-support-action { justify-content:flex-start; }
 }
 
 /* Journal styles scoped to Novedades and article details only. */
