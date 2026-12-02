@@ -25,16 +25,16 @@ No se cambian URLs públicas, DNS, proveedor de hosting, identidad visual ni se 
 
 ## Validación de laboratorio
 
-Las siguientes mediciones Lighthouse móvil corresponden a la producción **antes** de estos cambios (02-12-2026); se reemplazarán después del despliegue:
+Las mediciones Lighthouse móvil siguientes se tomaron en producción el 02-12-2026, después del despliegue final. Son resultados de laboratorio y pueden variar entre ejecuciones:
 
 | Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP laboratorio | CLS | TBT |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Portal | 83 | 93 | 100 | 100 | 4.54 s | 0.002 | 0 ms |
-| Múltiplo | 90 | 96 | 100 | 100 | 2.961 s | 0.001 | 96 ms |
-| Boxio | 92 | 100 | 100 | 92 | 2.671 s | 0.036 | 0 ms |
-| Picas y Fijas | 99 | 88 | 100 | 100 | 0.348 s | 0.076 | 0 ms |
+| Portal | 98 | 100 | 100 | 100 | 2.2 s | 0 | 0 ms |
+| Múltiplo | 92 | 100 | 100 | 100 | 3.1 s | 0 | 0 ms |
+| Boxio | 95 | 100 | 100 | 100 | 2.7 s | 0 | 120 ms |
+| Picas y Fijas | 98 | 100 | 100 | 100 | 1.8 s | 0 | 0 ms |
 
-Lighthouse no produce INP: INP es una métrica de campo. Estas cifras son laboratorio, no Core Web Vitals reales de visitantes. No hay acceso comprobado a CrUX/Search Console para reportar LCP, INP o CLS de campo.
+Lighthouse no produce INP: INP es una métrica de campo. Estas cifras no son Core Web Vitals reales de visitantes. No hay acceso autenticado a CrUX/Search Console para reportar LCP, INP o CLS de campo. Las cuatro páginas alcanzaron 100 en SEO, accesibilidad y buenas prácticas en esta ejecución. La medición sigue señalando LCP de laboratorio superior a 2.5 s en Múltiplo y Boxio; se registra como oportunidad de optimización, sin afirmar fallo de campo.
 
 ## Google Search Console, Bing e IndexNow
 
@@ -61,6 +61,23 @@ La redirección HTTP→HTTPS requiere configurar Cloudflare o confirmar el modo 
 
 ## Evidencia posterior al despliegue
 
-Pendiente de completar después del merge: SHA publicado por cada repositorio, estado de workflows, respuestas/canonicals/sitemap en producción, Lighthouse posterior y estado de las configuraciones autenticadas.
+Auditoría final: 2026-12-02. Sitemap HTTP 200, XML con 15 URLs únicas y todas respondieron 200 con título; incluye los tres juegos y las páginas del portal. El robots.txt respondió 200, permite rastreo y enlaza al sitemap. Los canonicales de las cuatro páginas principales coinciden con sus URLs HTTPS con barra final. La ruta inexistente probada respondió 404 y trae noindex. Playwright con JavaScript desactivado verificó las 15 rutas públicas, su H1 visible, título y canonical; el navegador no necesitó ejecutar JS para encontrar estos contenidos. Los tests del artefacto compilado se ejecutan en los pipelines de PR y los workflows de publicación.
 
-Vault de Obsidian: no se localizó un vault Pilopia montado en el entorno local; no se modificó documentación fuera de este repositorio.
+| Repositorio | Pull request SEO | SHA publicado |
+|---|---|---|
+| [Pilopia/pilopia.github.io](https://github.com/Pilopia/pilopia.github.io) | [#8](https://github.com/Pilopia/pilopia.github.io/pull/8), [#9](https://github.com/Pilopia/pilopia.github.io/pull/9), [#10](https://github.com/Pilopia/pilopia.github.io/pull/10) | bec8b204d7b3ded8ee3f7720294f27817d117a3c |
+| [Pilopia/multiplo](https://github.com/Pilopia/multiplo) | [#7](https://github.com/Pilopia/multiplo/pull/7), [#8](https://github.com/Pilopia/multiplo/pull/8) | 397fd05359f16fe4d91678eac4eace266bac415f |
+| [Pilopia/boxio](https://github.com/Pilopia/boxio) | [#7](https://github.com/Pilopia/boxio/pull/7), [#8](https://github.com/Pilopia/boxio/pull/8) | 0236916616e6e60ea8efa775a213e7b98df8381a |
+| [Pilopia/picas-fijas](https://github.com/Pilopia/picas-fijas) | [#7](https://github.com/Pilopia/picas-fijas/pull/7), [#8](https://github.com/Pilopia/picas-fijas/pull/8), [#9](https://github.com/Pilopia/picas-fijas/pull/9) | d6c283c67abac775bcefe3c29507ba2b6ad5c25f |
+
+Workflows de frontend completados correctamente. En Boxio se omitió el job de despliegue de contenedores/backend; esta auditoría solo actualiza el frontend estático. No se alteraron DNS, Pages, repositorios ni despliegues backend.
+
+## Pendientes de acceso externo
+
+- Google Search Console: no hay sesión/conector disponible para confirmar si ya existe propiedad, verificar DNS TXT, enviar sitemap o inspeccionar/solicitar indexación. Ninguna URL se declaró indexada ni se solicitó indexación.
+- Bing Webmaster Tools: no hay sesión para confirmar la propiedad, importar GSC o enviar sitemap. IndexNow no quedó configurado.
+- Cloudflare: HTTP en el dominio raíz aún responde por HTTP sin redirigir a HTTPS (http://pilopia.com/ devuelve 200); http://www termina en el dominio HTTP. https://www sí redirige al dominio canónico HTTPS. La API de GitHub Pages indicó https_enforced: false. No se alteró la redirección sin acceso a Cloudflare ni confirmación de su modo SSL/TLS, para evitar un bucle.
+- No se encontró un vault de Obsidian de Pilopia montado localmente; esta documentación vive en el repositorio del portal.
+
+Para desbloquear las configuraciones externas, el titular debe iniciar sesión en Search Console, Bing Webmaster Tools y Cloudflare en una sesión interactiva disponible. No compartir tokens ni secretos por chat.
+
