@@ -1,18 +1,19 @@
 ---
 const { game } = Astro.props;
 const images = [{ src: game.primaryScreenshot, alt: game.primaryScreenshotAlt, width: game.primaryScreenshotWidth, height: game.primaryScreenshotHeight }, ...(game.gallery ?? [])];
+const srcset = (image) => [360, 720, 960].filter((width) => width < image.width).map((width) => `${image.src.replace(/\.(?:png|jpe?g|webp)$/i, `-${width}.webp`)} ${width}w`).concat(`${image.src} ${image.width}w`).join(', ');
 ---
 <article class="game-detail game-detail-editorial">
   <div class="game-detail-media" data-game-gallery>
-    <figure class="game-detail-visual screenshot-frame"><img data-gallery-main src={images[0].src} alt={images[0].alt} width={images[0].width} height={images[0].height} decoding="async" /></figure>
-    <p class="game-gallery-caption">{game.visualType === 'wireframe' ? 'Prototipos de diseño de Stitch · no son capturas del juego publicado.' : 'Capturas reales del juego.'}</p>
+    <figure class="game-detail-visual screenshot-frame"><img data-gallery-main src={images[0].src} alt={images[0].alt} width={images[0].width} height={images[0].height} srcset={srcset(images[0])} sizes="(max-width: 700px) 100vw, 45vw" decoding="async" /></figure>
+    <p class="game-gallery-caption">{game.visualType === 'wireframe' ? 'Prototipos de interfaz · no son capturas del juego publicado.' : 'Capturas reales del juego.'}</p>
     <div class="game-gallery" aria-label={`Galería de ${game.name}`}>
-      {images.map((image, index) => <a class="gallery-item" href={image.src} data-gallery-image data-alt={image.alt} data-width={image.width} data-height={image.height} aria-label={image.alt} aria-current={index === 0 ? 'true' : undefined}><img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" /></a>)}
+      {images.map((image, index) => <a class="gallery-item" href={image.src} data-gallery-image data-alt={image.alt} data-width={image.width} data-height={image.height} aria-label={image.alt} aria-current={index === 0 ? 'true' : undefined}><img src={image.src} alt={image.alt} width={image.width} height={image.height} srcset={srcset(image)} sizes="90px" loading="lazy" decoding="async" /></a>)}
     </div>
   </div>
   <div class="game-detail-copy">
     <p class="eyebrow">Conoce el juego</p><h2>{game.title}</h2><p class="lead">{game.summary}</p><p>{game.story}</p>
-    <div class="button-row">{game.publicUrl && <a class="button button-primary" href={game.publicUrl} target="_blank" rel="noopener noreferrer">Jugar {game.name} <span aria-hidden="true">↗</span></a>}<a class="button button-secondary" href="/juegos">Conocer los juegos <span aria-hidden="true">→</span></a></div>
+    <div class="button-row">{game.publicUrl && <a class="button button-primary" href={game.publicUrl} target="_blank" rel="noopener noreferrer">Jugar {game.name} <span aria-hidden="true">↗</span></a>}<a class="button button-secondary" href="/juegos/">Conocer los juegos <span aria-hidden="true">→</span></a></div>
     {!game.publicUrl && <p class="not-available" role="status">La URL pública de {game.name} todavía no está verificada.</p>}
   </div>
 </article>

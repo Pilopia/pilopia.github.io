@@ -1,0 +1,32 @@
+name: SEO build checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/generate-sitemap.mjs'
+      - 'tests/**'
+      - 'package*.json'
+      - 'astro.config.mjs'
+      - '.github/workflows/**'
+      - 'openspec/changes/seo-audit-indexability/**'
+      - 'docs/SEO_AUDIT.md'
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          PUBLIC_SITE_URL: https://pilopia.com
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:seo:browser

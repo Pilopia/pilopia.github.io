@@ -6,7 +6,7 @@
 **Título:** Descubrir. Pensar. Compartir.  
 **Bajada:** Creamos juegos para despertar la curiosidad, disfrutar nuevos retos y compartir buenos momentos.  
 **CTA primario:** Explorar juegos  
-**CTA secundario:** Conoce Beastie Studio  
+**CTA secundario:** Conoce Pilopia  
 **Bloque Juegos:** Juegos para descubrir, pensar y compartir. Algunos nacen para acompañar el aprendizaje; otros nos invitan a pensar una jugada más. Todos están hechos con cariño.  
 **Bloque Novedades:** Historias, ideas y avances detrás de nuestros juegos.  
 **Bloque Apoyo:** Ayúdanos a seguir creando. Si disfrutas nuestros juegos, puedes apoyar el proyecto o compartirlo con otras personas.
@@ -25,7 +25,7 @@
 
 ## Nosotros
 **Título:** Un estudio pequeño con ideas claras.  
-**Texto:** Beastie Studio es un proyecto independiente. Creemos que los juegos pueden despertar curiosidad, conectar personas y hacer que pensar sea parte de la diversión. Algunos se enfocan en aprender; otros, en estrategia o en disfrutar una partida con alguien más. Queremos hacer experiencias accesibles, cuidadas y fáciles de descubrir.  
+**Texto:** Pilopia es un proyecto independiente. Creemos que los juegos pueden despertar curiosidad, conectar personas y hacer que pensar sea parte de la diversión. Algunos se enfocan en aprender; otros, en estrategia o en disfrutar una partida con alguien más. Queremos hacer experiencias accesibles, cuidadas y fáciles de descubrir.  
 **Firma:** Juegos hechos con cariño.
 
 ## Apóyanos
@@ -37,12 +37,12 @@
 
 ## Novedades iniciales — artículos de ejemplo sin fecha inventada
 
-### /novedades/que-es-beastie-studio
-**Título:** Qué es Beastie Studio y por qué hacemos juegos  
-**Categoría:** Beastie Studio  
+### /novedades/que-es-Pilopia
+**Título:** Qué es Pilopia y por qué hacemos juegos  
+**Categoría:** Pilopia  
 **Resumen:** Un lugar para descubrir, pensar y compartir.  
 **Cuerpo:**
-Beastie Studio nace de una idea sencilla: crear videojuegos que valga la pena compartir. Nos gusta que un juego pueda despertar una pregunta, ayudarnos a aprender algo o invitarnos a buscar otra estrategia.
+Pilopia nace de una idea sencilla: crear videojuegos que valga la pena compartir. Nos gusta que un juego pueda despertar una pregunta, ayudarnos a aprender algo o invitarnos a buscar otra estrategia.
 
 No queremos hacer exclusivamente juegos educativos. Nos interesan el aprendizaje, los desafíos, la creatividad y esos momentos en que jugar nos acerca a otras personas.
 
@@ -74,11 +74,11 @@ Cada línea parece sencilla, pero una jugada puede abrir oportunidades, cerrar c
 
 Boxio busca trasladar esa experiencia a una interfaz digital cuidada, preservando el encanto del original e invitando a jugar con otras personas.
 
-Nos gusta que un juego pueda explicarse rápido y, aun así, dejar espacio para mejorar. Boxio representa ese lado de Beastie Studio: pensar y compartir también puede ser divertido.
+Nos gusta que un juego pueda explicarse rápido y, aun así, dejar espacio para mejorar. Boxio representa ese lado de Pilopia: pensar y compartir también puede ser divertido.
 
 ### /novedades/juegos-hechos-con-carino
 **Título:** Juegos hechos con cariño: nuestra forma de crear  
-**Categoría:** Beastie Studio  
+**Categoría:** Pilopia  
 **Resumen:** Diseñar con intención, respetar el tiempo de quien juega y mejorar con cada versión.  
 **Cuerpo:**
 Cuando decimos «juegos hechos con cariño», hablamos de decisiones concretas: explicar con claridad, evitar barreras innecesarias y cuidar los detalles que ayudan a disfrutar una experiencia.
@@ -87,11 +87,11 @@ No todos nuestros juegos perseguirán el mismo objetivo. Algunos enseñarán; ot
 
 Preferimos mejorar una experiencia pequeña y bien resuelta antes que añadir funciones que no aporten valor.
 
-Beastie Studio es un proyecto en crecimiento. Queremos que esa forma de trabajar se note en cada juego.
+Pilopia es un proyecto en crecimiento. Queremos que esa forma de trabajar se note en cada juego.
 
 ## Publicación y revisión
 Los textos anteriores son contenido inicial preparado para el sitio, no afirmaciones sobre estado productivo de los juegos. Corregir cualquier etiqueta de disponibilidad contrastándola con la fuente vigente. No publicar artículos como noticias recientes sin fecha editorial real.
 
 ## Añadir un artículo
 
-Los artículos viven en `src/content/news/*.md` y se validan durante el build. Cada archivo debe incluir `slug`, `title`, `summary` y `category` (`Beastie Studio`, `Múltiplo`, `Boxio` o `Diseño`) en el frontmatter. `heroImage` es opcional y solo puede apuntar a un asset local aprobado; `publishedAt` también es opcional y únicamente se añade cuando existe una fecha editorial real verificada. El cuerpo se escribe en Markdown y en español. Después de añadir o editar un artículo, ejecutar `npm run test` y `npm run test:browser`; un campo obligatorio ausente o inválido debe hacer fallar el build.
+Los artículos viven en `src/content/news/*.md` y se validan durante el build. Cada archivo debe incluir `slug`, `title`, `summary` y `category` (`Pilopia`, `Múltiplo`, `Boxio` o `Diseño`) en el frontmatter. `heroImage` es opcional y solo puede apuntar a un asset local aprobado; `publishedAt` también es opcional y únicamente se añade cuando existe una fecha editorial real verificada. El cuerpo se escribe en Markdown y en español. Después de añadir o editar un artículo, ejecutar `npm run test` y `npm run test:browser`; un campo obligatorio ausente o inválido debe hacer fallar el build.

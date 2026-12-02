@@ -1,7 +1,7 @@
 # Decisiones y pendientes
 
 ## Confirmado
-- Marca exacta: **Beastie Studio** (singular).
+- Marca exacta: **Pilopia** (singular).
 - Lema: «Descubrir. Pensar. Compartir.»
 - Firma: «Juegos hechos con cariño.»
 - Web estática con sección **Novedades**, no blog/CMS tradicional.
@@ -9,7 +9,7 @@
 - Juegos existentes mantienen repositorios e identidades propios.
 - Stitch como referencia de UI, Mini Me como ejecutor.
 - Apoyo invitado desde botón flotante y footer; página `/apoyanos`.
-- Logo de referencia visual aprobado: B terracota con un ala izquierda, ojo azul; palabra BEASTIE completa en negro, STUDIO azul con dos guiones terracota. Favicon sin ala.
+- Identidad publicada: isotipo compuesto por formas circulares terracota y azules, con destello claro y wordmark Pilopia en oscuro; favicon usa el isotipo sin wordmark. `public/assets/brand/` y `public/favicon.svg` son las referencias activas.
 
 ## Pendiente / no inferir
 - Incorporación al repositorio de los **archivos originales aprobados** del logo, preferiblemente PNG transparente y SVG verificado; la aprobación de una captura no equivale a asset fuente.

@@ -7,13 +7,15 @@
     "dev": "node scripts/generate-brand-assets.mjs && astro dev",
     "build": "node scripts/generate-brand-assets.mjs && astro build && node scripts/generate-sitemap.mjs",
     "preview": "astro preview",
-    "test": "node --test tests/smoke.test.mjs",
-    "test:browser": "node tests/browser-smoke.mjs"
+    "test": "node --test tests/smoke.test.mjs tests/seo-build.test.mjs",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "test:seo:browser": "node tests/seo-browser.test.mjs"
   },
   "dependencies": {
     "astro": "5.15.9"
   },
   "devDependencies": {
+    "playwright": "^1.65.2",
     "puppeteer-core": "^25.18.1"
   }
 }

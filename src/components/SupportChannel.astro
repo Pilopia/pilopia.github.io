@@ -15,7 +15,7 @@ const dialogId = `support-qr-${brand?.file ?? 'payment'}`;
 ---
 <article class="support-card" data-status={channel.status}>
   <div class:list={['support-card-content', { 'support-card-with-brand': brand, 'support-card-wordmark': brand?.wordmark }]}>
-    {brand && <div class="support-brand-mark"><img src={`/assets/support/${brand.file}.svg`} alt={brand.wordmark ? channel.name : ''} decoding="async" /></div>}
+    {brand && <div class="support-brand-mark"><img src={`/assets/support/${brand.file}.svg`} alt={brand.wordmark ? channel.name : ''} width="144" height="40" decoding="async" /></div>}
     <div class="support-card-copy">
       {!brand?.wordmark && <h4 class="support-brand">{channel.name}</h4>}
       <p class="support-card-type">{channel.detail}</p>

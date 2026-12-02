@@ -1,7 +1,7 @@
-# Contrato de producto — Beastie Studio website
+# Contrato de producto — Pilopia website
 
 ## Contexto
-Beastie Studio es una marca paraguas para un catálogo creciente de videojuegos independientes. Su lema es **«Descubrir. Pensar. Compartir.»** y su firma **«Juegos hechos con cariño.»**. El estudio NO se limita a juegos educativos: mezcla aprendizaje, estrategia, curiosidad y diversión compartida.
+Pilopia es una marca paraguas para un catálogo creciente de videojuegos independientes. Su lema es **«Descubrir. Pensar. Compartir.»** y su firma **«Juegos hechos con cariño.»**. El estudio NO se limita a juegos educativos: mezcla aprendizaje, estrategia, curiosidad y diversión compartida.
 
 ## Objetivos de la web
 1. Facilitar descubrimiento y acceso a cada juego sin ocultar su identidad individual.
@@ -36,4 +36,4 @@ Mantener botón flotante **«¡Apóyanos!»** visible y discreto; además, invit
 Sin cuentas, backend, CMS, base de datos, pagos propios, anuncios infantiles invasivos, comentarios, seguimiento personal de niños, motor de búsqueda complejo, migración de juegos ni administración de contenidos desde navegador.
 
 ## Criterios de éxito
-La persona entiende qué es Beastie Studio, identifica Múltiplo y Boxio, puede acceder a fichas y artículos, puede navegar y compartir desde móvil, y encuentra los mecanismos de apoyo sin presión ni enlaces falsos.
+La persona entiende qué es Pilopia, identifica Múltiplo y Boxio, puede acceder a fichas y artículos, puede navegar y compartir desde móvil, y encuentra los mecanismos de apoyo sin presión ni enlaces falsos.
