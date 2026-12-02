@@ -2,29 +2,56 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SupportChannel from '../components/SupportChannel.astro';
 import { visibleSupportChannels } from '../data/support.js';
+const partners = [
+  { name: 'Empresas', description: 'Contribuye con financiación, equipos, conectividad, infraestructura o conocimiento para ampliar el acceso al juego.', accent: 'terracotta' },
+  { name: 'Colegios', description: 'Explora los juegos con tu comunidad educativa y ayúdanos a mejorar mediante pilotos autorizados y retroalimentación docente.', accent: 'ultramarine' },
+  { name: 'Universidades', description: 'Colabora en investigación aplicada, validación pedagógica, prácticas estudiantiles y acceso a recursos tecnológicos.', accent: 'green' },
+  { name: 'Particulares', description: 'Comparte los juegos, aporta ideas o realiza una contribución voluntaria para que más personas puedan disfrutarlos.', accent: 'mustard' },
+];
 const channels = visibleSupportChannels();
 const international = channels.filter(channel => channel.destinationType !== 'recipient');
 const local = channels.filter(channel => channel.destinationType === 'recipient');
 ---
-<BaseLayout title="Apóyanos" description="Formas voluntarias de apoyar a Pilopia y compartir sus juegos.">
+<BaseLayout title="Colabora" description="Construyamos juntos nuevas formas de aprender jugando. Descubre cómo colaborar con Pilopia.">
   <div class="support-index">
     <header class="catalog-hero">
       <img class="catalog-hero-image" src="/assets/v5/hero-apoyanos.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async" />
       <div class="shell catalog-hero-copy">
         <p class="eyebrow hero-eyebrow">Crezcamos juntos</p>
-        <h1 class="hero-line">Más juegos. <em>Más posibilidades.</em></h1>
-        <p class="lead hero-summary">Tu apoyo nos permite crear nuevas experiencias, mejorar nuestros juegos y mantenerlos accesibles para todos.</p>
+        <h1 class="hero-line">Construyamos juntos <em>nuevas formas de aprender jugando.</em></h1>
+        <p class="lead hero-summary">Empresas, comunidades educativas y personas pueden ayudarnos a crear juegos gratuitos que despierten la curiosidad.</p>
       </div>
     </header>
     <section class="section" aria-labelledby="support-purpose-title">
       <div class="shell support-purpose-grid">
-        <div><p class="eyebrow">Un estudio independiente</p><h2 id="support-purpose-title">Hagamos crecer las buenas ideas.</h2></div>
-        <div class="support-purpose-copy"><p>Los juegos de Pilopia nacen de la curiosidad. Cada aporte nos ayuda a dedicar más tiempo al diseño, el desarrollo y la mejora de las experiencias que compartimos.</p><p>Apoyar es completamente voluntario: puedes disfrutar de nuestros juegos sin realizar ningún aporte.</p></div>
+        <div><p class="eyebrow">Un estudio independiente</p><h2 id="support-purpose-title">El apoyo va más allá del dinero.</h2></div>
+        <div class="support-purpose-copy"><p>Los juegos de Pilopia nacen de la curiosidad. Compartir conocimientos, recursos y experiencias también nos ayuda a mejorar nuestros juegos y ampliar su alcance.</p><p>Apoyar es completamente voluntario: puedes disfrutar de nuestros juegos sin realizar ningún aporte.</p></div>
+      </div>
+    </section>
+    <section class="section section-tint" aria-labelledby="collaboration-title">
+      <div class="shell">
+        <div class="section-heading"><p class="eyebrow">Colabora con Pilopia</p><h2 id="collaboration-title">Hay muchas maneras de sumar.</h2><p>Buscamos construir relaciones que respeten la gratuidad, la independencia del estudio y la privacidad de las familias.</p></div>
+        <div class="collaboration-grid">
+          {partners.map((partner, index) => (
+            <article class={`collaboration-card accent-${partner.accent}`}>
+              <span class="collaboration-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{partner.name}</h3><p>{partner.description}</p>
+            </article>
+          ))}
+        </div>
+        <p class="collaboration-note">Si representas una institución o quieres proponer una colaboración, escríbenos a info@pilopia.com.</p>
+        <div class="button-row"><a class="button button-primary" href="mailto:info@pilopia.com?subject=Colaboraci%C3%B3n%20con%20Pilopia">Hablemos →</a><a class="button button-secondary" href="/juegos">Conoce los juegos →</a></div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="impact-title">
+      <div class="shell support-purpose-grid">
+        <div><p class="eyebrow">Impacto educativo</p><h2 id="impact-title">Aprender, observar y mejorar.</h2></div>
+        <div class="support-purpose-copy"><p>Queremos conocer cómo nuestras experiencias contribuyen al aprendizaje. Múltiplo será nuestro primer producto de referencia para evaluar el progreso educativo de forma autorizada.</p><p>Publicaremos resultados cuando contemos con evidencia suficiente. El tiempo de juego no equivale por sí solo a aprendizaje y protegeremos especialmente los datos de menores.</p></div>
       </div>
     </section>
     <section class="section section-warm support-methods" aria-labelledby="support-options-title">
       <div class="shell">
-        <div class="section-heading"><p class="eyebrow">Formas de apoyar</p><h2 id="support-options-title">Elige la que prefieras.</h2><p>Puedes apoyar desde Colombia mediante QR Bre-B. Las demás opciones estarán disponibles cuando estén verificadas.</p></div>
+        <div class="section-heading"><p class="eyebrow">Aportes voluntarios</p><h2 id="support-options-title">Ayúdanos a mantener el juego gratuito.</h2><p>Puedes apoyar desde Colombia mediante QR Bre-B. Las demás opciones estarán disponibles cuando estén verificadas.</p></div>
         {international.length > 0 && <div class="support-method-group"><h3>Desde cualquier lugar</h3><div class="support-method-grid">{international.map(channel => <SupportChannel channel={channel} />)}</div></div>}
         {local.length > 0 && <div class="support-method-group"><h3>Desde Colombia</h3><div class="support-method-grid">{local.map(channel => <SupportChannel channel={channel} />)}</div></div>}
       </div>
@@ -40,3 +67,16 @@ const local = channels.filter(channel => channel.destinationType === 'recipient'
     <section class="section section-tint support-closing"><div class="shell"><p class="eyebrow">Gracias por jugar</p><h2>Juegos hechos con cariño.</h2></div></section>
   </div>
 </BaseLayout>
+
+<style>
+  .collaboration-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,3vw,2rem); }
+  .collaboration-card { --accent:var(--terracotta); border-top:3px solid var(--accent); padding-top:1rem; }
+  .accent-ultramarine { --accent:var(--ultramarine); }
+  .accent-green { --accent:var(--green); }
+  .accent-mustard { --accent:var(--mustard); }
+  .collaboration-number { font:700 1.15rem/1 Outfit,Arial,sans-serif; color:var(--ink); }
+  .collaboration-card h3 { font-size:clamp(1.35rem,2vw,1.8rem); margin:.6rem 0; }
+  .collaboration-card p, .collaboration-note { line-height:1.7; margin:0; }
+  .collaboration-note { margin-top:2rem; max-width:700px; }
+  @media(max-width:700px) { .collaboration-grid { grid-template-columns:minmax(0,1fr); } }
+</style>
