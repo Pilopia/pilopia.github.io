@@ -325,3 +325,13 @@ test('catalog uses a static hero and dynamic accessible filters', () => {
  assert.match(page, /SupportChannel channel=/);
  assert.match(layout, /label: 'Colabora'/);
  });
+
+ test('organic search landing pages have unique descriptive metadata and useful guidance', async () => {
+ const { games } = await import('../src/data/games.js');
+ const { canonicalUrl } = await import('../src/data/seo.js');
+ assert.equal(canonicalUrl('/index.html'), 'https://pilopia.com/');
+ assert.equal(new Set(games.map(g => g.seoTitle)).size, games.length);
+ for (const g of games) { assert.ok(g.seoDescription.length > 70); assert.ok(g.howToPlay); assert.ok(g.learningFocus); }
+ const page = fs.readFileSync(path.join(root,'src/pages/juegos/[slug].astro'),'utf8');
+ assert.match(page,/title=\{game.seoTitle\}/); assert.match(page,/Cómo jugar/);
+ });
