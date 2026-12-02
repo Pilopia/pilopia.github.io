@@ -9,7 +9,7 @@ const cards = articles.filter((article) => article.id !== featured?.id);
 const categories = [...new Set(articles.map((article) => article.data.category))];
 ---
 
-<BaseLayout title="Novedades" description="Historias, ideas y avances detrás de los juegos de Pilopia.">
+<BaseLayout title="Aprender jugando: ideas y novedades educativas" description="Ideas para practicar matemáticas, explorar juegos de lógica y acompañar el aprendizaje a través del juego. Historias y avances de Pilopia.">
   <section class="news-index">
     <header class="catalog-hero">
       <img class="catalog-hero-image" src="/assets/v5/hero-novedades.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async" />
