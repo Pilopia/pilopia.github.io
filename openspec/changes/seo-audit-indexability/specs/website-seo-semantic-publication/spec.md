@@ -43,4 +43,4 @@ La entrega SHALL incluir una matriz de todas las páginas públicas generadas de
 
 #### Scenario: Contraste y objetivos táctiles en la portada
 - **WHEN** se comprueba la portada en móvil con Lighthouse y Playwright
-- **THEN** los bloques que aparecen al desplazarse mantienen su contraste durante la transición y los puntos del carrusel tienen al menos 24 × 24 px de área objetivo.
+- **THEN** los bloques que aparecen al desplazarse mantienen su contraste durante la transición, los rótulos editoriales alcanzan 4.5:1 y los puntos del carrusel tienen al menos 24 × 24 px de área objetivo.
