@@ -47,6 +47,12 @@ try {
   await home.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
   const dimensions = await home.evaluate(() => ({ width: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth }));
   assert.ok(dimensions.width <= dimensions.viewport, `mobile homepage overflows horizontally: ${JSON.stringify(dimensions)}`);
+  const revealOpacity = await home.locator('[data-reveal]').first().evaluate((element) => getComputedStyle(element).opacity);
+  assert.equal(revealOpacity, '1', 'reveal animation keeps text contrast available');
+  for (const dot of await home.locator('.carousel-dot').all()) {
+    const box = await dot.boundingBox();
+    assert.ok(box && box.width >= 24 && box.height >= 24, 'carousel controls meet the 24px minimum target');
+  }
   await home.locator('.menu-toggle').click();
   assert.equal(await home.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
   assert.equal(await home.locator('#site-navigation').isVisible(), true);
