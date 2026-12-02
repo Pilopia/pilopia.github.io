@@ -316,3 +316,12 @@ test('catalog uses a static hero and dynamic accessible filters', () => {
  assert.match(page, /game\.gallery/);
  assert.match(css, /\.catalog-hero\.game-collage-hero::after \{ content:none; \}/);
  });
+
+ test('collaboration page retains donations and provides an institutional contact', () => {
+ const page = fs.readFileSync(path.join(root, 'src/pages/apoyanos.astro'), 'utf8');
+ const layout = fs.readFileSync(path.join(root, 'src/layouts/BaseLayout.astro'), 'utf8');
+ for (const audience of ['Empresas','Colegios','Universidades','Particulares']) assert.ok(page.includes(audience));
+ assert.ok(page.includes('mailto:info@pilopia.com'));
+ assert.match(page, /SupportChannel channel=/);
+ assert.match(layout, /label: 'Colabora'/);
+ });
