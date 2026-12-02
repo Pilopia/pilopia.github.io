@@ -4,7 +4,7 @@
 - [x] 1.2 Añadir 404 Pilopia con `noindex`.
 - [x] 1.3 Añadir tests sobre `dist` para metadatos, JSON-LD, sitemap, robots y enlaces internos.
 - [x] 1.4 Ejecutar build y tests del portal y añadir workflow de CI en PR sin deploy.
-- [ ] 1.5 Mantener legibles los textos al inicio de las transiciones de aparición y asegurar objetivos del carrusel de al menos 24 px; verificar contraste y tamaño en Lighthouse móvil.
+- [ ] 1.5 Mantener legibles los textos al inicio de las transiciones de aparición, asegurar contraste de rótulos y objetivos del carrusel de al menos 24 px; verificar Lighthouse móvil.
 
 ## 2. Evidencia y documentación
 

@@ -119,6 +119,11 @@ test('production HTML keeps fonts local and responsive image candidates availabl
   }
 });
 
+test('editorial eyebrow foreground retains 4.5:1 contrast on the page surfaces', () => {
+  const layout = fs.readFileSync('src/layouts/BaseLayout.astro', 'utf8');
+  assert.match(layout, /\.eyebrow \{[^}]*color:#b33522;/);
+});
+
 test('404 document is branded, noindex, and absent from sitemap', () => {
   const html = fs.readFileSync(path.join(dist, '404.html'), 'utf8');
   assert.match(html, /<title>.*Pilopia/);
