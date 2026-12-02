@@ -11,12 +11,13 @@ const {
   secondaryHref = ctaHref === '/juegos' ? '/apoyanos' : undefined,
   secondaryLabel = ctaHref === '/juegos' ? 'Apoyar el proyecto' : undefined
 } = Astro.props;
+const heroSrcset = [480, 768, 1280].map((width) => `${image.replace(/\.webp$/, `-${width}.webp`)} ${width}w`).concat(`${image} 1672w`).join(', ');
 ---
 <section class="hero hero-parallax parallax-hero" data-parallax style={`--hero-image: url('${image}')`}>
   <div class="hero-scroll-scene">
     <div class="hero-sticky">
       <div class="hero-image-layer" aria-hidden="true">
-        <img class="parallax-hero-image" src={image} alt={imageAlt} width="1672" height="941" srcset={`${image} 1672w`} sizes="100vw" fetchpriority="high" decoding="async" />
+        <img class="parallax-hero-image" src={image} alt={imageAlt} width="1672" height="941" srcset={heroSrcset} sizes="100vw" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero-text-layer parallax-hero-content">
         <p class="eyebrow hero-eyebrow">{eyebrow}</p>

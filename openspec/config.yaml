@@ -1,15 +1,15 @@
-# Configuración OpenSpec para Beastie Studio — verificar con CLI instalada antes de modificar
+# Configuración OpenSpec para Pilopia — verificar con CLI instalada antes de modificar
 schema: spec-driven
 
 context: |
-  Proyecto: Beastie Studio, website oficial y catálogo de videojuegos independientes.
+  Proyecto: Pilopia, website oficial y catálogo de videojuegos independientes.
   Idioma de experiencia y documentación: español.
   Lema: Descubrir. Pensar. Compartir.
   Firma: Juegos hechos con cariño.
   Fuente de producto: docs/PRODUCT.md y docs/CONTENT.md.
   Fuente de identidad y UI: docs/DESIGN.md y referencias exportadas de Stitch.
   Tecnología: Astro SSG, contenido Markdown, sin backend, CMS, base de datos ni cuentas.
-  Múltiplo y Boxio son aplicaciones distintas; no reconstruirlas ni tocar sus repositorios.
+  Múltiplo, Boxio y Picas y Fijas son aplicaciones distintas con repositorios y pipelines propios. Solo modificar sus repositorios cuando el alcance explícito del issue o del propietario los incluya.
   NO inventar assets oficiales, releases de juegos, URLs de donación ni QR.
   La etiqueta GitHub disabled excluye un issue de cualquier ejecución de Mini Me.
   El merge de PR, la publicación y las altas de canales de cobro requieren control humano.

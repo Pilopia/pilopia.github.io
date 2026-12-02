@@ -35,6 +35,9 @@ jobs:
           PUBLIC_SITE_URL: https://pilopia.com
         run: npm run build
 
+      - name: Validate source and compiled SEO output
+        run: npm test
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 

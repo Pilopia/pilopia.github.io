@@ -9,9 +9,8 @@ export function normalizeSiteUrl(value = DEFAULT_SITE_URL) {
 
 export function canonicalUrl(pathname = '/', siteUrl = DEFAULT_SITE_URL) {
   const site = normalizeSiteUrl(siteUrl);
-  const normalizedPath = String(pathname).replace(/(?:^|\/)index\.html\/?$/, '').replace(/^\/+/, '').replace(/\/+$/, '');
-  const path = `/${normalizedPath}`.replace(/^\/$/, '');
-  return `${site}${path || '/'}`;
+  const normalizedPath = String(pathname).replace(/(?:^|\/)index\.html\/?$/, '').replace(/^\/+|\/+$/g, '');
+  return normalizedPath ? `${site}/${normalizedPath}/` : `${site}/`;
 }
 
 export function cleanObject(value) {

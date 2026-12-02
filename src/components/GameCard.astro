@@ -6,15 +6,20 @@ const displayImage = variant === 'home'
 const displayAlt = variant === 'home'
   ? (game.homeImageAlt ?? game.compositionAlt ?? game.primaryScreenshotAlt)
   : (game.catalogImageAlt ?? game.compositionAlt ?? game.primaryScreenshotAlt);
+const responsiveSrcset = (src, originalWidth) => {
+  const base = src.replace(/\.(?:png|jpe?g|webp)$/i, '');
+  const widths = [360, 720, 960].filter((width) => width < originalWidth);
+  return widths.map((width) => `${base}-${width}.webp ${width}w`).concat(`${src} ${originalWidth}w`).join(', ');
+};
 ---
 {variant === 'home' ? (
 <article class="game-card home-game-card" data-game={game.slug}>
-  <a class="home-game-preview" href={`/juegos/${game.slug}`} aria-label={`Conocer ${game.name}`}>
-    {[{src:game.primaryScreenshot, width:game.primaryScreenshotWidth, height:game.primaryScreenshotHeight}, ...(game.gallery ?? []).slice(0,1)].map((image) => <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" />)}
+  <a class="home-game-preview" href={`/juegos/${game.slug}/`} aria-label={`Conocer ${game.name}`}>
+    {[{src:game.primaryScreenshot, width:game.primaryScreenshotWidth, height:game.primaryScreenshotHeight}, ...(game.gallery ?? []).slice(0,1)].map((image) => <img src={image.src} alt="" width={image.width} height={image.height} srcset={responsiveSrcset(image.src, image.width)} sizes="(max-width: 700px) 40vw, 360px" loading="lazy" decoding="async" />)}
   </a>
   <div class="home-game-copy"><h3>{game.name}</h3><p>{game.catalogSummary ?? game.summary}</p>
     {game.visualType === 'wireframe' && <small>Vista de diseño</small>}
-    <div class="button-row">{game.publicUrl && <a class="button button-primary" href={game.publicUrl} target="_blank" rel="noopener noreferrer">Jugar <span aria-hidden="true">↗</span></a>}<a class="button button-secondary" href={`/juegos/${game.slug}`}>Conocer <span aria-hidden="true">→</span></a></div>
+    <div class="button-row">{game.publicUrl && <a class="button button-primary" href={game.publicUrl} target="_blank" rel="noopener noreferrer">Jugar <span aria-hidden="true">↗</span></a>}<a class="button button-secondary" href={`/juegos/${game.slug}/`}>Conocer <span aria-hidden="true">→</span></a></div>
   </div>
 </article>
 ) : (
@@ -26,7 +31,7 @@ const displayAlt = variant === 'home'
     <p>{game.summary}</p>
     <div class="button-row">
       {game.publicUrl && <a class="button button-primary" href={game.publicUrl} target="_blank" rel="noopener noreferrer">Jugar {game.name} <span aria-hidden="true">↗</span></a>}
-      <a class="button button-secondary" href={`/juegos/${game.slug}`}>Conocer {game.name} <span aria-hidden="true">→</span></a>
+      <a class="button button-secondary" href={`/juegos/${game.slug}/`}>Conocer {game.name} <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </article>

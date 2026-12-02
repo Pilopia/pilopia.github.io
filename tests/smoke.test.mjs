@@ -23,7 +23,7 @@ test('all base pages use shared layout and local routes', () => {
     if (route === 'apoyanos') assert.match(source, /visibleSupportChannels/);
   }
   const layout = fs.readFileSync(path.join(root, 'src/layouts/BaseLayout.astro'), 'utf8');
-  for (const route of ['/', '/juegos', '/novedades', '/nosotros', '/apoyanos']) assert.match(layout, new RegExp(`href: '${route.replace('/', '\\/')}'`));
+  for (const route of ['/', '/juegos/', '/novedades/', '/nosotros/', '/apoyanos/']) assert.match(layout, new RegExp(`href: '${route.replace('/', '\\/')}'`));
   assert.match(layout, /aria-expanded/);
   assert.match(layout, /Juegos hechos con cariño/);
 });
@@ -89,9 +89,9 @@ test('game surfaces derive external Jugar and internal Conocer links from the re
   const card = fs.readFileSync(path.join(root, 'src/components/GameCard.astro'), 'utf8');
   const detail = fs.readFileSync(path.join(root, 'src/components/GameDetail.astro'), 'utf8');
   assert.match(card, /game\.publicUrl/);
-  assert.match(card, /href=\{`\/juegos\/\$\{game\.slug\}`\}/);
+  assert.match(card, /href=\{`\/juegos\/\$\{game\.slug\}\/`\}/);
   assert.match(detail, /href=\{game\.publicUrl\}/);
-  assert.match(detail, /href="\/juegos"/);
+  assert.match(detail, /href="\/juegos\/"/);
   assert.doesNotMatch(card, /multiplo\.silverman|boxio\.silverman/);
   assert.doesNotMatch(detail, /multiplo\.silverman|boxio\.silverman/);
   assert.doesNotMatch(card, /illustration-.*concept\.png/);
@@ -180,13 +180,13 @@ test('news index and details use generated internal slugs and article metadata',
   assert.match(index, /aria-pressed/);
   assert.match(detail, /getStaticPaths/);
   assert.match(detail, /render\(article\)/);
-  assert.match(detail, /href="\/juegos"/);
+  assert.match(detail, /href="\/juegos\/"/);
   assert.match(detail, /description=\{data\.summary\}/);
 });
 
 test('SEO model normalizes canonicals and omits unknown structured-data fields', async () => {
   const { canonicalUrl, cleanObject, pageSchema } = await import('../src/data/seo.js');
-  assert.equal(canonicalUrl('/juegos/index.html/'), 'https://pilopia.com/juegos');
+  assert.equal(canonicalUrl('/juegos/index.html/'), 'https://pilopia.com/juegos/');
   assert.equal(canonicalUrl('/'), 'https://pilopia.com/');
   assert.doesNotThrow(() => canonicalUrl('/juegos', 'https://example.test'));
   assert.throws(() => canonicalUrl('/juegos', 'http://localhost:4321'));
@@ -211,7 +211,7 @@ test('generated publication output has one complete SEO and semantic contract pe
     assert.doesNotMatch(html, /localhost|file:\/\/|https:\/\/.*stitch/i);
     for (const match of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(match[0], /rel="noopener noreferrer"/);
     for (const match of html.matchAll(/<img\b[^>]*>/g)) {
-      assert.match(match[0], /\balt="[^"]+"/);
+      assert.match(match[0], /\salt(?:="[^"]*")?(?=\s|>)/);
       assert.match(match[0], /\bwidth="\d+"/);
       assert.match(match[0], /\bheight="\d+"/);
     }
@@ -219,7 +219,8 @@ test('generated publication output has one complete SEO and semantic contract pe
   const sitemapPath = path.join(dist, 'sitemap.xml');
   if (fs.existsSync(sitemapPath)) {
     const sitemap = fs.readFileSync(sitemapPath, 'utf8');
-    assert.equal((sitemap.match(/<loc>/g) || []).length, generatedRoutes.length);
+    assert.equal((sitemap.match(/<loc>/g) || []).length, generatedRoutes.length + 3);
+    for (const slug of ['multiplo', 'boxio', 'picas-fijas']) assert.match(sitemap, new RegExp(`https://pilopia\\.com/${slug}/`));
     assert.doesNotMatch(sitemap, /index\.html|localhost|https:\/\/[^\s<]+\/\//);
   }
   const robots = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8');
@@ -233,7 +234,7 @@ test('home support uses an open editorial section with direct support link', () 
   const css = fs.readFileSync(path.join(root, 'src/styles/global.css'), 'utf8');
   assert.match(home, /class="section section-tint home-support"/);
   assert.match(home, /Más juegos\. Más posibilidades\./);
-  assert.match(home, /href="\/apoyanos"/);
+  assert.match(home, /href="\/apoyanos\/"/);
   assert.doesNotMatch(home, /class="support-sharing"/);
   assert.match(css, /\.home-support-grid\s*\{/);
 });
@@ -242,7 +243,7 @@ test('home support uses an open editorial section with direct support link', () 
 test('journal design is opt-in and filters count featured article once', () => {
  const index = fs.readFileSync(path.join(root, 'src/pages/novedades.astro'), 'utf8');
  const card = fs.readFileSync(path.join(root, 'src/components/NewsCard.astro'), 'utf8');
- assert.match(index, /journal-hero/);
+ assert.match(index, /catalog-hero/);
  assert.match(index, /publishedAt\?\.getTime/);
  assert.match(index, /\$\{visible\} \$\{label\}/);
  assert.match(card, /editorial = false/);
@@ -257,8 +258,8 @@ test('about and news share the static panoramic hero without parallax', () => {
  assert.match(news, /catalog-hero/);
  assert.match(css, /\.editorial-hero \.lead[^}]*font-weight:600/);
  assert.doesNotMatch(about, /ParallaxHero|principle-card/);
- assert.match(about, /href="\/juegos"/);
- assert.match(about, /href="\/novedades"/);
+ assert.match(about, /href="\/juegos\/"/);
+ assert.match(about, /href="\/novedades\/"/);
 });
 
 

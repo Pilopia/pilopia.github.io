@@ -18,9 +18,8 @@ Pantallas encargadas: Inicio desktop/móvil, Juegos desktop, Nosotros desktop, N
 - Reutilizar componentes de navegación, tarjeta de juego, tarjeta de artículo, footer, banner de apoyo y CTA flotante; no duplicar diseños por página.
 
 ## Identidad aprobada
-**Nombre exacto: BEASTIE STUDIO**, en singular.
-Logo horizontal visualmente aprobado: a la izquierda isotipo en forma de **B terracota** con un ojo blanco/azul, curva superior y una sola ala pequeña sólida al lado izquierdo; a la derecha la palabra COMPLETA **BEASTIE** en oscuro, debajo **STUDIO** en azul con rayas cortas terracota a ambos lados. El isotipo NO sustituye la B del texto. Fondo de presentación marfil.
-Favicon: símbolo B con ojo, **sin ala**.
+**Nombre exacto: PILOPIA**, en singular.
+Logo horizontal publicado: isotipo de formas circulares superpuestas en terracota y azul, con una forma oscura y un destello claro; wordmark **Pilopia** en oscuro con detalles de color. El favicon usa el isotipo sin wordmark. `public/assets/brand/pilopia-logo.svg` y `public/favicon.svg` son las referencias vigentes.
 
 **No generar ni redibujar un logo nuevo.** El archivo final aprobado debe incorporarse y comprobarse. No llamar «SVG definitivo» a una conversión automática de píxeles; la vectorización se revisará como artefacto separado. Evitar utilizar imágenes de los juegos inventadas como capturas reales.
 
