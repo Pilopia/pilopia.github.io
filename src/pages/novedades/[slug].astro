@@ -17,7 +17,7 @@ const related = (await getCollection('news'))
   .slice(0, 2);
 ---
 
-<BaseLayout title={data.title} description={data.summary} activePath="/novedades" type="article" image={data.heroImage} imageAlt={`Ilustración editorial de ${data.title}`} breadcrumbs={[{ name: 'Inicio', url: '/' }, { name: 'Novedades', url: '/novedades' }, { name: data.title }]} entity={{ '@type': 'BlogPosting', headline: data.title, description: data.summary, url: Astro.site ? new URL(`/novedades/${data.slug}`, Astro.site).href : undefined, image: data.heroImage && Astro.site ? new URL(data.heroImage, Astro.site).href : undefined, datePublished: data.publishedAt?.toISOString() }}>
+<BaseLayout title={data.title} description={data.summary} activePath="/novedades" type="article" image={data.heroImage} imageAlt={`Ilustración editorial de ${data.title}`} breadcrumbs={[{ name: 'Inicio', url: '/' }, { name: 'Novedades', url: '/novedades' }, { name: data.title }]} entity={{ '@type': 'BlogPosting', headline: data.title, description: data.summary, url: Astro.site ? new URL(`/novedades/${data.slug}`, Astro.site).href : undefined, image: data.heroImage && Astro.site ? new URL(data.heroImage, Astro.site).href : undefined, datePublished: data.publishedAt?.toISOString(), inLanguage: 'es', publisher: { '@type': 'Organization', name: 'Pilopia', url: 'https://pilopia.com/' } }}>
   <article class="article-page journal-article">
     <header class:list={['catalog-hero', 'article-panorama', { 'article-panorama-no-image': !data.heroImage }]}>
       {data.heroImage && <img class="catalog-hero-image" src={data.heroImage} alt="" width="1200" height="675" fetchpriority="high" decoding="async" />}
