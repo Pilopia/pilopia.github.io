@@ -1,6 +1,10 @@
 export const games = [
   {
     slug: 'multiplo',
+    seoTitle: "Múltiplo: juego de tablas de multiplicar gratis",
+    seoDescription: "Practica las tablas de multiplicar con retos visuales. Resuelve operaciones a tu ritmo y vuelve a intentarlo cuando te equivoques.",
+    howToPlay: "Lee la operación, piensa en el resultado y responde. Puedes practicar en sesiones cortas y revisar las multiplicaciones que te cuestan más.",
+    learningFocus: "Practicar multiplicaciones, reconocer patrones y desarrollar estrategias de cálculo.",
     name: 'Múltiplo',
     categories: ['Matemáticas'],
     catalogSummary: 'Practica la multiplicación con desafíos visuales y divertidos.',
@@ -29,6 +33,10 @@ export const games = [
   },
   {
     slug: 'boxio',
+    seoTitle: "Boxio: juego de Puntos y Cajas online gratis",
+    seoDescription: "Juega Puntos y Cajas en línea. Une puntos, completa cuadrados y planifica tus turnos en este juego gratuito de estrategia.",
+    howToPlay: "Une dos puntos vecinos con una línea. Cuando completas un cuadrado, lo reclamas. Piensa qué líneas pueden dejar oportunidades al rival.",
+    learningFocus: "Explorar la planificación, el razonamiento espacial y la toma de decisiones.",
     name: 'Boxio',
     categories: ['Lógica', 'Estrategia'],
     catalogSummary: 'Completa cuadrados y piensa bien cada turno.',
@@ -56,6 +64,10 @@ export const games = [
   },
   {
     slug: 'picas-fijas',
+    seoTitle: "Picas y Fijas: juego de lógica numérica online",
+    seoDescription: "Descubre una combinación secreta de números interpretando picas y fijas. Juega gratis y pon a prueba tu razonamiento lógico.",
+    howToPlay: "Propón una combinación. Una fija indica una cifra correcta en su posición; una pica, una cifra correcta en otra posición. Usa las pistas para descartar posibilidades.",
+    learningFocus: "Formular hipótesis, interpretar pistas y practicar la deducción lógica.",
     name: 'Picas y Fijas',
     categories: ['Lógica', 'Deducción'],
     catalogSummary: 'Descubre la combinación secreta interpretando las pistas.',
