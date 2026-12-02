@@ -26,7 +26,7 @@ Con un dominio HTTPS verificado, robots.txt y sitemap.xml SHALL contener únicam
 - **WHEN** no existe un dominio canónico HTTPS verificable
 - **THEN** no se publica un sitemap con dominio inventado y se registra la dependencia pendiente explícitamente.
 
-### Requirement: La validación final produce evidencia reproducible del artefacto y producción
+### Requirement: La validación final produce evidencia reproducible sin desplegar
 La entrega SHALL incluir una matriz de todas las páginas públicas generadas del portal y los tres videojuegos, con title, description, canonical, OG/Twitter, schema, imagen y estado de enlaces, además de resultados observables de build, tests declarados, validación de robots/sitemap/JSON-LD, semántica, accesibilidad, imágenes y enlaces. Las métricas de laboratorio SHALL diferenciarse de métricas reales de usuarios y la indexación SHALL declararse solo con evidencia verificable.
 
 #### Scenario: Auditoría completa de rutas
