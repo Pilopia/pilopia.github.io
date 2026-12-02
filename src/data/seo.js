@@ -9,7 +9,7 @@ export function normalizeSiteUrl(value = DEFAULT_SITE_URL) {
 
 export function canonicalUrl(pathname = '/', siteUrl = DEFAULT_SITE_URL) {
   const site = normalizeSiteUrl(siteUrl);
-  const normalizedPath = String(pathname).replace(/^\/+/, '').replace(/\/index\.html\/?$/, '').replace(/\/+$/, '');
+  const normalizedPath = String(pathname).replace(/(?:^|\/)index\.html\/?$/, '').replace(/^\/+/, '').replace(/\/+$/, '');
   const path = `/${normalizedPath}`.replace(/^\/$/, '');
   return `${site}${path || '/'}`;
 }
@@ -23,11 +23,12 @@ export function cleanObject(value) {
 export function pageSchema({ siteUrl = DEFAULT_SITE_URL, pathname = '/', breadcrumbs = [], entity }) {
   const graph = [];
   if (pathname === '/') {
-    graph.push({ '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'Pilopia', url: siteUrl, logo: `${siteUrl}${DEFAULT_SOCIAL_IMAGE}` });
+    graph.push({ '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'Pilopia', url: siteUrl, logo: `${siteUrl}/assets/brand/pilopia-logo.svg`, description: 'Estudio independiente de videojuegos educativos gratuitos' });
     graph.push({ '@type': 'WebSite', '@id': `${siteUrl}/#website`, name: 'Pilopia', url: siteUrl, inLanguage: 'es' });
   }
   if (breadcrumbs.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.name, item: crumb.url ? canonicalUrl(crumb.url, siteUrl) : undefined })) });
   if (entity) graph.push(entity);
+  graph.push({ '@type': 'WebPage', '@id': `${canonicalUrl(pathname, siteUrl)}#webpage`, url: canonicalUrl(pathname, siteUrl), inLanguage: 'es', isPartOf: { '@id': `${siteUrl}/#website` } });
   return cleanObject({ '@context': 'https://schema.org', '@graph': graph });
 }
 

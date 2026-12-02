@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { games } from '../data/games.js';
 const categories = [...new Set(games.flatMap(game => game.categories ?? []))];
 ---
-<BaseLayout title="Juegos" description="Descubre los juegos de Pilopia y encuentra tu próximo reto.">
+<BaseLayout title="Juegos de matemáticas, lógica y estrategia gratis" description="Explora juegos educativos gratuitos en línea: practica multiplicaciones con Múltiplo, juega Puntos y Cajas con Boxio y descubre códigos con Picas y Fijas.">
   <header class="catalog-hero">
     <img class="catalog-hero-image" src="/assets/v5/hero-juegos-islass.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async" />
     <div class="shell catalog-hero-copy">
       <p class="eyebrow hero-eyebrow">Catálogo de juegos</p>
       <h1 class="hero-line">Nuestros <em>juegos.</em></h1>
-      <p class="lead hero-summary">Algunos nos invitan a aprender; otros, a pensar una jugada más o compartir una partida. Todos están hechos con cariño.</p>
+      <p class="lead hero-summary">Juegos gratuitos de matemáticas, lógica y estrategia para practicar, pensar una jugada más y compartir una partida.</p>
     </div>
   </header>
   <section class="section catalog-section" id="catalogo" aria-labelledby="catalog-title">
