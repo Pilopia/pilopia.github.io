@@ -72,12 +72,43 @@ Auditoría final: 2026-12-02. Sitemap HTTP 200, XML con 15 URLs únicas y todas 
 
 Workflows de frontend completados correctamente. En Boxio se omitió el job de despliegue de contenedores/backend; esta auditoría solo actualiza el frontend estático. No se alteraron DNS, Pages, repositorios ni despliegues backend.
 
-## Pendientes de acceso externo
+## Estado de configuración externa (2026-12-02)
 
-- Google Search Console: no hay sesión/conector disponible para confirmar si ya existe propiedad, verificar DNS TXT, enviar sitemap o inspeccionar/solicitar indexación. Ninguna URL se declaró indexada ni se solicitó indexación.
-- Bing Webmaster Tools: no hay sesión para confirmar la propiedad, importar GSC o enviar sitemap. IndexNow no quedó configurado.
-- Cloudflare: HTTP en el dominio raíz aún responde por HTTP sin redirigir a HTTPS (http://pilopia.com/ devuelve 200); http://www termina en el dominio HTTP. https://www sí redirige al dominio canónico HTTPS. La API de GitHub Pages indicó https_enforced: false. No se alteró la redirección sin acceso a Cloudflare ni confirmación de su modo SSL/TLS, para evitar un bucle.
-- No se encontró un vault de Obsidian de Pilopia montado localmente; esta documentación vive en el repositorio del portal.
+- **Cloudflare (DNS, SSL/TLS y Edge Certificates):**
+  - Registros DNS observados en Cloudflare (plan Free, DNS Setup Full): cuatro registros `A` proxied para `pilopia.com` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`), un `CNAME` proxied `www.pilopia.com -> silverberdi.github.io` y un `TXT` `zoho-verification` preexistente. Se mantuvo GitHub Pages como hosting sin alterar los registros existentes; únicamente se añadió el registro `TXT` nuevo de verificación de Google en `@` (`DNS only`, TTL `Auto`).
+  - Certificado Edge Universal y Backup para `*.pilopia.com, pilopia.com`: activos (`Managed`), con expiración el `2027-02-28` (certificado público Let's Encrypt válido del `2026-11-30` al `2027-02-28`).
+  - Modo SSL/TLS confirmado: **`Full`** (sin riesgo de bucle al activar redirección en borde). En Edge Certificates estaban activos `Opportunistic Encryption`, `TLS 1.3` y `Automatic HTTPS Rewrites`, con `Minimum TLS Version: TLS 1.0 (default)` y `Always Use HTTPS` desactivado.
+  - Acción aplicada: se activó **`Always Use HTTPS`** en Cloudflare Edge Certificates.
+  - Validación posterior (`curl -sI -L`):
+    - `http://pilopia.com/` → `301` → `https://pilopia.com/` (`200`, 1 redirección).
+    - `http://www.pilopia.com/` → `301` → `https://www.pilopia.com/` → `301` → `https://pilopia.com/` (`200`, 2 redirecciones).
+    - `https://pilopia.com/` → `200` (0 redirecciones).
+    - `https://www.pilopia.com/` → `301` → `https://pilopia.com/` (`200`, 1 redirección).
+    - `http://pilopia.com/multiplo/` → `301` → `https://pilopia.com/multiplo/` (`200`, 1 redirección).
+    - `https://pilopia.com/multiplo/`, `https://pilopia.com/boxio/` y `https://pilopia.com/picas-fijas/` → `200` (0 redirecciones). Sin bucles ni cambios de rutas, caché u origen.
+- **Google Search Console:**
+  - No existía ninguna propiedad previa; se creó la propiedad de dominio `pilopia.com` y quedó **verificada** mediante el registro `TXT` añadido en Cloudflare (propagación confirmada por DNS `@1.1.1.1`).
+  - Se envió `https://pilopia.com/sitemap.xml`: estado **`Correcto`**, última lectura `2026-12-02`, **15 páginas descubiertas**.
+  - Inspección de URL y solicitudes de indexación (sin usar Google Indexing API):
+    - `https://pilopia.com/`: **La página está indexada** (servida por HTTPS).
+    - `https://pilopia.com/multiplo/`: no indexada (`Descubierta: actualmente sin indexar`, sitemap y referencia detectados) → **indexación solicitada** (añadida a cola de rastreo prioritaria).
+    - `https://pilopia.com/boxio/`: no indexada (`Google no reconoce esta URL`) → **indexación solicitada**.
+    - `https://pilopia.com/picas-fijas/`: no indexada (`Google no reconoce esta URL`) → **indexación solicitada**.
+    - Las tres URLs de juegos quedan pendientes de rastreo/indexación por parte de Google; no se declaran indexadas hasta confirmación en Search Console.
+- **Bing Webmaster Tools e IndexNow / Crawler Hints:**
+  - El sitio no estaba registrado previamente. Tras autenticar la sesión interactiva, se importó la propiedad verificada `https://pilopia.com/` directamente desde Google Search Console (permiso de solo lectura en GSC).
+  - Se envió `https://pilopia.com/sitemap.xml`: `Known sitemaps: 1`, `0` errores, `0` advertencias, estado **`Submitted` / `Processing`**. Los informes generales muestran el aviso inicial de procesamiento de datos (hasta 48 h).
+  - Evaluación de **Cloudflare Crawler Hints**: en `Caching -> Configuration`, `Crawler Hints (Beta)` está disponible en el plan gratuito y actualmente **desactivado**. No se activó ni se añadió código o clave de IndexNow al repositorio durante este cambio para respetar el alcance sin alteración de caché ni código. Propuesta recomendada a futuro: activar Crawler Hints en el dashboard de Cloudflare como vía gratuita compatible con IndexNow sin mantener claves ni clientes propios en GitHub Pages; su impacto se limita a compartir señales de cambio de contenido con buscadores participantes bajo los *Supplemental Terms* de Cloudflare.
 
-Para desbloquear las configuraciones externas, el titular debe iniciar sesión en Search Console, Bing Webmaster Tools y Cloudflare en una sesión interactiva disponible. No compartir tokens ni secretos por chat.
+### Backends y WebSockets
+
+- **Boxio:** `https://boxio.silverman.pro/api/health` respondió `200` con `ok: true` y `engine: true`. Desde el origen de Pilopia, el endpoint WSS de una partida inexistente aceptó el upgrade sin crear sala ni alterar estado del backend (valida transporte WebSocket, no partida completa).
+- **Picas y Fijas:** `/health` y `/config` en `picas-api.silverman.pro` respondieron `200` (`onlineFeatures: true`). El handshake WSS desde `https://pilopia.com` devolvió **`403`**, mientras que sin encabezado `Origin` el upgrade se aceptó. Un desajuste en `ALLOWED_ORIGINS` es una causa posible pero no confirmada. Queda documentado como bloqueo pendiente de revisión por el responsable del backend; no se modificaron backends ni se crearon partidas de prueba.
+- **Múltiplo:** no declara endpoint WebSocket en su configuración frontend actual; su ruta alojada respondió `200`.
+
+## Pendientes para cierre y seguimiento
+
+- Esperar el procesamiento del sitemap en Bing Webmaster Tools (hasta 48 h) y la indexación efectiva de `/multiplo/`, `/boxio/` y `/picas-fijas/` en Google Search Console y Bing.
+- Revisión por el responsable del backend de Picas y Fijas del `403` en el handshake WSS con `Origin: https://pilopia.com`.
+- Decidir en una iteración posterior si se activa Cloudflare Crawler Hints (sin cambios de código) o una clave dedicada de IndexNow.
 
