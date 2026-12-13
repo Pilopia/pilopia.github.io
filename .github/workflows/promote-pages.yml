@@ -1,0 +1,69 @@
+name: Promote staging to GitHub Pages
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pilopia-web-pages-production
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: >-
+      (github.event.pull_request.merged == true &&
+       startsWith(github.event.pull_request.head.ref, 'doc-close'))
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout merge metadata
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Select tested main SHA
+        id: candidate
+        env:
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          git fetch origin main
+          sha=$(git rev-parse "${MERGE_SHA}^1")
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - name: Verify e2e-staging passed and locate run
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.candidate.outputs.sha }}
+        run: |
+          checks=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?per_page=100")
+          ok=$(echo "$checks" | jq -r '.check_runs | map(select(.name == "e2e-staging" and .head_sha == env.SHA and .status == "completed" and .conclusion == "success")) | length')
+          test "$ok" -ge 1 || { echo "e2e-staging did not pass for $SHA" >&2; exit 1; }
+          runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?head_sha=${SHA}&status=success&per_page=20")
+          run_id=$(echo "$runs" | jq -r '.workflow_runs | map(select(.head_sha == env.SHA)) | first | .id // empty')
+          test -n "$run_id" || { echo "No successful deploy.yml run for $SHA" >&2; exit 1; }
+          echo "id=$run_id" >> "$GITHUB_OUTPUT"
+      - name: Download exact tested artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: pilopia-web-pages-${{ steps.candidate.outputs.sha }}
+          path: dist
+          run-id: ${{ steps.run.outputs.id }}
+          github-token: ${{ github.token }}
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload tested Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+      - name: Promote to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
