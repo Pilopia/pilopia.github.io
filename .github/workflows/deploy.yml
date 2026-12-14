@@ -106,4 +106,4 @@ jobs:
         env:
           PILOPIA_WEB_STAGING_URL: http://192.168.0.194:8103
         run: |
-          node --test scripts/staging-e2e.mjs
+          npm run test:e2e:staging
