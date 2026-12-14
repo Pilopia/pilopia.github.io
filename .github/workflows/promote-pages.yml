@@ -1,9 +1,14 @@
 name: Promote staging to GitHub Pages
 
 on:
-  pull_request:
-    types: [closed]
+  push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Tested main SHA to promote (defaults to current main HEAD)
+        required: false
+        type: string
 
 permissions:
   actions: read
@@ -17,29 +22,52 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  promote:
-    if: >-
-      (github.event.pull_request.merged == true &&
-       startsWith(github.event.pull_request.head.ref, 'doc-close'))
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  prepare:
+    outputs:
+      should_promote: ${{ steps.check.outputs.should_promote }}
+      sha: ${{ steps.candidate.outputs.sha }}
+      run_id: ${{ steps.run.outputs.id }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout merge metadata
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Check whether push comes from doc-close PR
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "should_promote=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          prs=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/pulls" -H "Accept: application/vnd.github+json")
+          match=$(echo "$prs" | jq -r '[.[] | select(.merged_at != null and (.head.ref | startswith("doc-close")))] | length')
+          if [ "$match" -ge 1 ]; then
+            echo "should_promote=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_promote=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Select tested main SHA
         id: candidate
+        if: steps.check.outputs.should_promote == 'true'
         env:
-          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SHA: ${{ inputs.sha }}
+          SHA: ${{ github.sha }}
         run: |
-          git fetch origin main
-          sha=$(git rev-parse "${MERGE_SHA}^1")
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            target="${INPUT_SHA:-$SHA}"
+          else
+            target=$(git rev-parse "${SHA}^1")
+          fi
+          echo "sha=$target" >> "$GITHUB_OUTPUT"
       - name: Verify e2e-staging passed and locate run
         id: run
+        if: steps.check.outputs.should_promote == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ steps.candidate.outputs.sha }}
@@ -51,19 +79,28 @@ jobs:
           run_id=$(echo "$runs" | jq -r '.workflow_runs | map(select(.head_sha == env.SHA)) | first | .id // empty')
           test -n "$run_id" || { echo "No successful deploy.yml run for $SHA" >&2; exit 1; }
           echo "id=$run_id" >> "$GITHUB_OUTPUT"
+
+  promote:
+    needs: prepare
+    if: needs.prepare.outputs.should_promote == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Download exact tested artifact
         uses: actions/download-artifact@v4
         with:
-          name: pilopia-web-pages-${{ steps.candidate.outputs.sha }}
+          name: pilopia-web-pages-${{ needs.prepare.outputs.sha }}
           path: dist
-          run-id: ${{ steps.run.outputs.id }}
+          run-id: ${{ needs.prepare.outputs.run_id }}
           github-token: ${{ github.token }}
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload tested Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: dist
       - name: Promote to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
