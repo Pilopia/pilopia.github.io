@@ -100,6 +100,8 @@ jobs:
           rm -rf /tmp/pilopia-staging-ctx /tmp/pilopia-staging.nginx.conf /tmp/pilopia-staging.Dockerfile
           for i in $(seq 1 30); do curl --fail --silent http://192.168.0.194:8103/ >/dev/null && break; sleep 2; done
           curl --fail --silent http://192.168.0.194:8103/ >/dev/null
+      - name: Install dependencies for Chromium staging E2E
+        run: npm ci
       - name: Run staging E2E checks
         env:
           PILOPIA_WEB_STAGING_URL: http://192.168.0.194:8103
