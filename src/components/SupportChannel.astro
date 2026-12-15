@@ -4,7 +4,7 @@ import { isActionable } from '../data/support.js';
 const { channel } = Astro.props;
 const actionable = isActionable(channel);
 const brands = {
-  Patreon: { file: 'patreon', wordmark: false, description: 'Apóyanos mes a mes.' },
+  Patreon: { file: 'patreon', wordmark: false, description: 'Conoce el proyecto. Los aportes todavía no están disponibles.' },
   'Ko-fi': { file: 'kofi', wordmark: false, description: 'Invítanos a un café.' },
   PayPal: { file: 'paypal', wordmark: false, description: 'Desde cualquier lugar.' },
   Nequi: { file: 'nequi', wordmark: true, description: 'Desde tu celular.' },
@@ -22,7 +22,7 @@ const dialogId = `support-qr-${brand?.file ?? 'payment'}`;
       {brand && <p class="support-card-description">{brand.description}</p>}
     </div>
   </div>
-  {actionable ? (channel.destinationType === 'url' ? <a class="button button-secondary" href={channel.approvedValue} rel="noopener noreferrer">Visitar {channel.name}</a> : channel.qr ? <button type="button" class="button button-secondary" data-qr-open={dialogId} aria-haspopup="dialog" aria-controls={dialogId}>Ver código QR</button> : <p class="support-recipient">{channel.approvedValue}</p>) : <p class="support-pending" role="status">Próximamente</p>}
+  {actionable ? (channel.destinationType === 'url' ? <a class="button button-secondary" href={channel.approvedValue} rel="noopener noreferrer">Visitar {channel.name}</a> : channel.qr ? <button type="button" class="button button-secondary" data-qr-open={dialogId} aria-haspopup="dialog" aria-controls={dialogId}>Ver código QR</button> : <p class="support-recipient">{channel.approvedValue}</p>) : channel.infoUrl ? <a class="button button-secondary" href={channel.infoUrl} rel="noopener noreferrer">Ver Pilopia en Patreon</a> : <p class="support-pending" role="status">Próximamente</p>}
 </article>
 
 {actionable && channel.qr && <dialog id={dialogId} class="support-qr-dialog" aria-labelledby={`${dialogId}-title`}>
