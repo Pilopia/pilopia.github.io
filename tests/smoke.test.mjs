@@ -41,6 +41,9 @@ test('support channels are declarative and pending channels are not actionable',
   const support = await import('../src/data/support.js');
   assert.deepEqual(support.visibleSupportChannels().map((channel) => channel.name), ['Patreon', 'Ko-fi', 'PayPal', 'Nequi', 'Daviplata']);
   assert.deepEqual(support.visibleSupportChannels().filter(support.isActionable).map(channel => channel.name), ['Nequi', 'Daviplata']);
+  const patreon = support.visibleSupportChannels().find(channel => channel.name === 'Patreon');
+  assert.equal(patreon.infoUrl, 'https://www.patreon.com/c/Pilopia');
+  assert.equal(support.isActionable(patreon), false);
   const enabled = { name: 'Test', status: 'verificado', destinationType: 'url', approvedValue: 'https://example.test/support' };
   assert.equal(support.isActionable(enabled), true);
   assert.deepEqual(support.visibleSupportChannels([enabled]), [enabled]);
