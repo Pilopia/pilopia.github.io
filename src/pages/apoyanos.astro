@@ -51,7 +51,7 @@ const local = channels.filter(channel => channel.destinationType === 'recipient'
     </section>
     <section class="section section-warm support-methods" aria-labelledby="support-options-title">
       <div class="shell">
-        <div class="section-heading"><p class="eyebrow">Aportes voluntarios</p><h2 id="support-options-title">Ayúdanos a mantener el juego gratuito.</h2><p>Puedes apoyar con una membresía en Patreon, con un aporte puntual en Ko-fi o desde Colombia mediante QR Bre-B.</p></div>
+        <div class="section-heading"><p class="eyebrow">Aportes voluntarios</p><h2 id="support-options-title">Ayúdanos a mantener el juego gratuito.</h2><p>Puedes apoyar con una membresía en Patreon, con un aporte puntual en Ko-fi o PayPal, o desde Colombia mediante QR Bre-B.</p></div>
         {international.length > 0 && <div class="support-method-group"><h3>Desde cualquier lugar</h3><div class="support-method-grid">{international.map(channel => <SupportChannel channel={channel} />)}</div></div>}
         {local.length > 0 && <div class="support-method-group"><h3>Desde Colombia</h3><div class="support-method-grid">{local.map(channel => <SupportChannel channel={channel} />)}</div></div>}
       </div>
