@@ -43,14 +43,16 @@ test('shared visual classes have imported global rules', () => {
 test('support channels are declarative and pending channels are not actionable', async () => {
   const support = await import('../src/data/support.js');
   assert.deepEqual(support.visibleSupportChannels().map((channel) => channel.name), ['Patreon', 'Ko-fi', 'PayPal', 'Nequi', 'Daviplata']);
-  assert.deepEqual(support.visibleSupportChannels().filter(support.isActionable).map(channel => channel.name), ['Patreon', 'Ko-fi', 'Nequi', 'Daviplata']);
+  assert.deepEqual(support.visibleSupportChannels().filter(support.isActionable).map(channel => channel.name), ['Patreon', 'Ko-fi', 'PayPal', 'Nequi', 'Daviplata']);
   const patreon = support.visibleSupportChannels().find(channel => channel.name === 'Patreon');
   assert.equal(patreon.approvedValue, 'https://www.patreon.com/17320753/join');
   assert.equal(support.isActionable(patreon), true);
   const kofi = support.supportChannels.find(channel => channel.name === 'Ko-fi');
   assert.equal(kofi.approvedValue, 'https://ko-fi.com/pilopia');
   assert.equal(support.isActionable(kofi), true);
-  assert.equal(support.isActionable(support.supportChannels.find(channel => channel.name === 'PayPal')), false);
+  const paypal = support.supportChannels.find(channel => channel.name === 'PayPal');
+  assert.equal(paypal.approvedValue, 'https://www.paypal.com/ncp/payment/A2TGCP4HN9FMJ');
+  assert.equal(support.isActionable(paypal), true);
   const enabled = { name: 'Test', status: 'verificado', destinationType: 'url', approvedValue: 'https://example.test/support' };
   assert.equal(support.isActionable(enabled), true);
   assert.deepEqual(support.visibleSupportChannels([enabled]), [enabled]);
