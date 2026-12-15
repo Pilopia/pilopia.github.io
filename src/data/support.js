@@ -1,6 +1,6 @@
 /** Support destinations remain empty until a human verifies them. */
 export const supportChannels = [
-  { name: 'Patreon', detail: 'Página oficial', status: 'pendiente', destinationType: 'url', approvedValue: null, infoUrl: 'https://www.patreon.com/c/Pilopia' },
+  { name: 'Patreon', detail: 'Membresía voluntaria', status: 'verificado', destinationType: 'url', approvedValue: 'https://www.patreon.com/17320753/join' },
   { name: 'Ko-fi', detail: 'Apoyo puntual', status: 'pendiente', destinationType: 'url', approvedValue: null },
   { name: 'PayPal', detail: 'Apoyo directo', status: 'pendiente', destinationType: 'url', approvedValue: null },
   { name: 'Nequi', detail: 'Para Colombia', status: 'verificado', destinationType: 'recipient', approvedValue: '/assets/support/qr-nequi.svg', qr: true },
