@@ -25,6 +25,9 @@ test('all base pages use shared layout and local routes', () => {
   const layout = fs.readFileSync(path.join(root, 'src/layouts/BaseLayout.astro'), 'utf8');
   for (const route of ['/', '/juegos/', '/novedades/', '/nosotros/', '/apoyanos/']) assert.match(layout, new RegExp(`href: '${route.replace('/', '\\/')}'`));
   assert.match(layout, /aria-expanded/);
+  assert.ok(layout.includes('href="https://www.instagram.com/pilopiastudio/"'));
+  assert.ok(layout.includes('href="https://www.facebook.com/pilopiastudio"'));
+  assert.doesNotMatch(layout, /enlace[s]? provisional(?:es)?/);
   assert.match(layout, /Juegos hechos con cariño/);
 });
 
@@ -40,10 +43,16 @@ test('shared visual classes have imported global rules', () => {
 test('support channels are declarative and pending channels are not actionable', async () => {
   const support = await import('../src/data/support.js');
   assert.deepEqual(support.visibleSupportChannels().map((channel) => channel.name), ['Patreon', 'Ko-fi', 'PayPal', 'Nequi', 'Daviplata']);
-  assert.deepEqual(support.visibleSupportChannels().filter(support.isActionable).map(channel => channel.name), ['Nequi', 'Daviplata']);
+  assert.deepEqual(support.visibleSupportChannels().filter(support.isActionable).map(channel => channel.name), ['Patreon', 'Ko-fi', 'PayPal', 'Nequi', 'Daviplata']);
   const patreon = support.visibleSupportChannels().find(channel => channel.name === 'Patreon');
-  assert.equal(patreon.infoUrl, 'https://www.patreon.com/c/Pilopia');
-  assert.equal(support.isActionable(patreon), false);
+  assert.equal(patreon.approvedValue, 'https://www.patreon.com/17320753/join');
+  assert.equal(support.isActionable(patreon), true);
+  const kofi = support.supportChannels.find(channel => channel.name === 'Ko-fi');
+  assert.equal(kofi.approvedValue, 'https://ko-fi.com/pilopia');
+  assert.equal(support.isActionable(kofi), true);
+  const paypal = support.supportChannels.find(channel => channel.name === 'PayPal');
+  assert.equal(paypal.approvedValue, 'https://www.paypal.com/ncp/payment/A2TGCP4HN9FMJ');
+  assert.equal(support.isActionable(paypal), true);
   const enabled = { name: 'Test', status: 'verificado', destinationType: 'url', approvedValue: 'https://example.test/support' };
   assert.equal(support.isActionable(enabled), true);
   assert.deepEqual(support.visibleSupportChannels([enabled]), [enabled]);
