@@ -25,3 +25,6 @@ Este repositorio contiene el portal Astro estático publicado en [pilopia.com](h
 **Nota de integridad visual:** conserva los assets Pilopia versionados en `public/assets/brand/` y `public/favicon.svg`; no redibujar ni sustituir la identidad visual.
 
 - Referencias visuales y HTML exportados: [inventario local](docs/design/references/README.md). No se requiere acceder a Stitch.
+
+## Apóyanos
+- [Pilopia en Patreon](https://www.patreon.com/c/Pilopia) se enlaza desde Apóyanos solo como página informativa. Los aportes y las membresías de pago siguen pendientes de configuración.
